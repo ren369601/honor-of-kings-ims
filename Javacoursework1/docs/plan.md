@@ -33,9 +33,9 @@ This project will be completed with the assistance of CODEX (AI Agent) through h
 ---
 
 ## 3. Java Concepts Used
-* [cite_start]**Inheritance**: `Player` and `Admin` extend the abstract class `Person` to share common user attributes[cite: 66, 72].
+* [cite_start]**Inheritance**: `Player` and `Admin` extend the abstract class `model.Person` to share common user attributes[cite: 66, 72].
 * [cite_start]**Interface**: Design `Searchable<T>` (for standardized fuzzy searches) and `Persistable` (for standard `save/load` operations)[cite: 75].
-* [cite_start]**Polymorphism**: System users are stored universally using `Map<String, Person>`[cite: 75]. [cite_start]Upon successful login, console menu access permissions are distributed based on the actual dynamic type of `Person`[cite: 75, 153].
+* [cite_start]**Polymorphism**: System users are stored universally using `Map<String, model.Person>`[cite: 75]. [cite_start]Upon successful login, console menu access permissions are distributed based on the actual dynamic type of `model.Person`[cite: 75, 153].
 * [cite_start]**Encapsulation**: All attributes in Model classes are set to `private`, with access strictly controlled via appropriate Getter/Setter methods[cite: 75].
 * **Collections**: `HashMap` is used for efficient O(1) lookups; `ArrayList` stores match records; [cite_start]`TreeSet` handles dynamic tie-breaking for leaderboards[cite: 75].
 * [cite_start]**Exception Handling**: Use `try-with-resources` to guarantee file stream closure [cite: 75][cite_start], and use `Scanner.hasNextInt()` to gracefully intercept and retry invalid console inputs[cite: 75].
@@ -45,14 +45,14 @@ This project will be completed with the assistance of CODEX (AI Agent) through h
 
 ## 4. Class Design
 [cite_start]The project will strictly adopt a clean package structure to prevent code bloating in a single class[cite: 78, 296, 298]:
-* [cite_start]**`model/` (Data Models)**: `Person`, `Player`, `Admin`, `Hero`, `Equipment`, `Team`, `MatchRecord`[cite: 306, 307, 308, 309, 310, 311, 312, 313].
+* [cite_start]**`model/` (Data Models)**: `model.Person`, `Player`, `Admin`, `Hero`, `Equipment`, `Team`, `MatchRecord`[cite: 306, 307, 308, 309, 310, 311, 312, 313].
 * [cite_start]**`service/` (Business Logic)**: `GameDataManager`, `AuthenticationService`, `SearchService`, `RankingService`, `FileStorageService`[cite: 314, 315, 316, 317, 318, 319].
 * [cite_start]**`util/` (Utility Helpers)**: `InputHelper`, `DataInitializer`[cite: 320, 321, 322].
 
 ---
 
 ## 5. UML Relationship Layout
-* [cite_start]`Player` and `Admin` ───► Inheritance ───► `Person` [cite: 72]
+* [cite_start]`Player` and `Admin` ───► Inheritance ───► `model.Person` [cite: 72]
 * [cite_start]`Team` ───* Aggregation (1-to-Many) ───► `Player` [cite: 75]
 * [cite_start]`Player` ───* Association (1-to-Many) ───► `Hero` [cite: 72]
 * [cite_start]`Hero` ───* Association (1-to-Many) ───► `Equipment` [cite: 72]
