@@ -1,26 +1,47 @@
 package model;
 
+import java.util.Objects;
+
 public abstract class Person {
+    public enum Role {
+        ADMIN,
+        PLAYER
+    }
+
     private String id;
     private String name;
     private String password;
-    private String role; // "Admin" 或 "Player"
+    private Role role;
 
-    // 最标准、最基础的构造方法
-    public Person(String id, String name, String password, String role) {
-        this.id = id;
-        this.name = name;
-        this.password = password;
-        this.role = role;
+    protected Person(String id, String name, String password, Role role) {
+        setId(id);
+        setName(name);
+        setPassword(password);
+        this.role = Objects.requireNonNull(role, "role cannot be null");
     }
 
-    // 以下是最基础、不带任何复杂校验的 Getters 和 Setters
+    public boolean authenticate(String inputPassword) {
+        return password.equals(inputPassword);
+    }
+
+    public String getBasicInfo() {
+        return String.format("[%s] %s (%s)", id, name, role);
+    }
+
+    public boolean isAdmin() {
+        return role == Role.ADMIN;
+    }
+
+    public boolean isPlayer() {
+        return role == Role.PLAYER;
+    }
+
     public String getId() {
         return id;
     }
 
     public void setId(String id) {
-        this.id = id;
+        this.id = requireText(id, "id");
     }
 
     public String getName() {
@@ -28,7 +49,7 @@ public abstract class Person {
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.name = requireText(name, "name");
     }
 
     public String getPassword() {
@@ -36,14 +57,43 @@ public abstract class Person {
     }
 
     public void setPassword(String password) {
-        this.password = password;
+        this.password = requireText(password, "password");
     }
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
-        this.role = role;
+    protected void setRole(Role role) {
+        this.role = Objects.requireNonNull(role, "role cannot be null");
+    }
+
+    protected static String requireText(String value, String fieldName) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(fieldName + " cannot be empty");
+        }
+        return value.trim();
+    }
+
+    @Override
+    public String toString() {
+        return getBasicInfo();
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Person)) {
+            return false;
+        }
+        Person person = (Person) other;
+        return id.equalsIgnoreCase(person.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id.toLowerCase().hashCode();
     }
 }
