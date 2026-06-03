@@ -43,17 +43,27 @@ public class Main {
                 System.out.println("Exit system.");
                 return;
             }
-            if (user instanceof Admin) {
-                showAdminMenu((Admin) user);
-            } else if (user instanceof Player) {
-                showPlayerMenu((Player) user);
-            }
+            routeToRoleMenu(user);
+        }
+    }
+
+    private void routeToRoleMenu(Person user) {
+        if (user instanceof Admin) {
+            System.out.println("Role verified: Admin. Entering administrator menu.");
+            showAdminMenu((Admin) user);
+        } else if (user instanceof Player) {
+            System.out.println("Role verified: Player. Entering player menu.");
+            showPlayerMenu((Player) user);
+        } else {
+            System.out.println("Unknown role. Access denied.");
         }
     }
 
     private Person login() {
         while (true) {
             System.out.println();
+            System.out.println("Login Required");
+            System.out.println("Please enter account and password before using the system.");
             System.out.println("1. Login");
             System.out.println("0. Exit");
             int choice = input.readInt("Choose: ");
@@ -110,6 +120,7 @@ public class Main {
                     break;
                 case 0:
                     dataManager.saveAllData();
+                    System.out.println("Admin logged out.");
                     loggedIn = false;
                     break;
                 default:
@@ -157,6 +168,7 @@ public class Main {
                     break;
                 case 0:
                     dataManager.saveAllData();
+                    System.out.println("Player logged out.");
                     loggedIn = false;
                     break;
                 default:
