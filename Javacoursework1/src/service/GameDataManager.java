@@ -15,6 +15,7 @@ import java.util.Comparator;
 import java.util.List;
 
 public class GameDataManager {
+    private final FileStorageService fileStorageService;
     private final List<Admin> admins;
     private final List<Player> players;
     private final List<Team> teams;
@@ -23,13 +24,18 @@ public class GameDataManager {
     private final List<MatchRecord> matches;
 
     public GameDataManager() {
-        DataInitializer.InitialData data = new DataInitializer().createInitialData();
+        this.fileStorageService = new FileStorageService();
+        DataInitializer.InitialData data = fileStorageService.loadAllData();
         this.admins = new ArrayList<>(data.getAdmins());
         this.players = new ArrayList<>(data.getPlayers());
         this.teams = new ArrayList<>(data.getTeams());
         this.heroes = new ArrayList<>(data.getHeroes());
         this.equipment = new ArrayList<>(data.getEquipment());
         this.matches = new ArrayList<>(data.getMatches());
+    }
+
+    public void saveAllData() {
+        fileStorageService.saveAllData(admins, players, teams, heroes, equipment, matches);
     }
 
     public Person findUserById(String id) {
@@ -135,6 +141,7 @@ public class GameDataManager {
         if (team != null) {
             team.addMember(player);
         }
+        saveAllData();
     }
 
     public boolean deletePlayer(String id) {
@@ -146,12 +153,17 @@ public class GameDataManager {
             player.getTeam().removeMemberById(player.getId());
         }
         matches.removeIf(match -> match.involvesPlayer(player));
-        return players.remove(player);
+        boolean removed = players.remove(player);
+        if (removed) {
+            saveAllData();
+        }
+        return removed;
     }
 
     public void addHero(Hero hero) {
         requireUniqueId(hero.getId(), heroes, "hero");
         heroes.add(hero);
+        saveAllData();
     }
 
     public boolean deleteHero(String idOrName) {
@@ -162,12 +174,17 @@ public class GameDataManager {
         for (Player player : players) {
             player.removeHeroByName(hero.getName());
         }
-        return heroes.remove(hero);
+        boolean removed = heroes.remove(hero);
+        if (removed) {
+            saveAllData();
+        }
+        return removed;
     }
 
     public void addEquipment(Equipment item) {
         requireUniqueId(item.getId(), equipment, "equipment");
         equipment.add(item);
+        saveAllData();
     }
 
     public boolean deleteEquipment(String idOrName) {
@@ -178,12 +195,17 @@ public class GameDataManager {
         for (Hero hero : heroes) {
             hero.removeCompatibleEquipment(item.getName());
         }
-        return equipment.remove(item);
+        boolean removed = equipment.remove(item);
+        if (removed) {
+            saveAllData();
+        }
+        return removed;
     }
 
     public void addTeam(Team team) {
         requireUniqueId(team.getId(), teams, "team");
         teams.add(team);
+        saveAllData();
     }
 
     public boolean deleteTeam(String idOrName) {
@@ -195,17 +217,26 @@ public class GameDataManager {
             team.removeMemberById(player.getId());
         }
         matches.removeIf(match -> match.involvesTeam(team));
-        return teams.remove(team);
+        boolean removed = teams.remove(team);
+        if (removed) {
+            saveAllData();
+        }
+        return removed;
     }
 
     public void addMatch(MatchRecord match) {
         requireUniqueId(match.getId(), matches, "match");
         matches.add(match);
+        saveAllData();
     }
 
     public boolean deleteMatch(String id) {
         MatchRecord match = findMatchById(id);
-        return match != null && matches.remove(match);
+        boolean removed = match != null && matches.remove(match);
+        if (removed) {
+            saveAllData();
+        }
+        return removed;
     }
 
     public List<Player> findPlayersOwningHero(Hero hero) {

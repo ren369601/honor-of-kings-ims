@@ -190,8 +190,8 @@ public class DataInitializer {
         private final List<Equipment> equipment;
         private final List<MatchRecord> matches;
 
-        private InitialData(List<Admin> admins, List<Player> players, List<Team> teams,
-                            List<Hero> heroes, List<Equipment> equipment, List<MatchRecord> matches) {
+        public InitialData(List<Admin> admins, List<Player> players, List<Team> teams,
+                           List<Hero> heroes, List<Equipment> equipment, List<MatchRecord> matches) {
             this.admins = admins;
             this.players = players;
             this.teams = teams;

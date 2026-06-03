@@ -39,6 +39,7 @@ public class Main {
         while (true) {
             Person user = login();
             if (user == null) {
+                dataManager.saveAllData();
                 System.out.println("Exit system.");
                 return;
             }
@@ -108,6 +109,7 @@ public class Main {
                     showDataManagementMenu();
                     break;
                 case 0:
+                    dataManager.saveAllData();
                     loggedIn = false;
                     break;
                 default:
@@ -154,6 +156,7 @@ public class Main {
                     showLeaderboard();
                     break;
                 case 0:
+                    dataManager.saveAllData();
                     loggedIn = false;
                     break;
                 default:
@@ -335,6 +338,7 @@ public class Main {
         try {
             player.setName(name);
             player.setPassword(password);
+            dataManager.saveAllData();
             System.out.println("Profile updated.");
         } catch (IllegalArgumentException e) {
             System.out.println("Update failed: " + e.getMessage());
@@ -441,6 +445,7 @@ public class Main {
         player.setName(input.readText("New name: "));
         player.setLevel(input.readInt("New level: "));
         player.setMatchRecord(input.readInt("New wins: "), input.readInt("New losses: "));
+        dataManager.saveAllData();
         System.out.println("Player updated.");
     }
 
@@ -479,6 +484,7 @@ public class Main {
         hero.setDefense(input.readInt("New defense: "));
         hero.setHealth(input.readInt("New health: "));
         hero.setDifficulty(input.readInt("New difficulty 1-10: "));
+        dataManager.saveAllData();
         System.out.println("Hero updated.");
     }
 
@@ -521,6 +527,7 @@ public class Main {
         item.setHealthBonus(input.readInt("New health bonus: "));
         item.setPrice(input.readInt("New price: "));
         item.setRating(input.readDouble("New rating 0-5: "));
+        dataManager.saveAllData();
         System.out.println("Equipment updated.");
     }
 
@@ -552,6 +559,7 @@ public class Main {
         }
         team.setName(input.readText("New name: "));
         team.setMatchRecord(input.readInt("New wins: "), input.readInt("New losses: "));
+        dataManager.saveAllData();
         System.out.println("Team updated.");
     }
 
