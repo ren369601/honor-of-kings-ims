@@ -31,6 +31,29 @@ public class Hero implements Searchable, Reportable {
         this.equippedItems = new ArrayList<>();
     }
 
+    public Hero(String id, String name, HeroType type, int attack, int defense, int health, int difficulty) {
+        this(id, name, type, attack, defense, health, difficulty,
+                defaultMagicPower(type, attack), defaultSpeed(type, difficulty));
+    }
+
+    private static int defaultMagicPower(HeroType type, int attack) {
+        if (type == HeroType.MAGE || type == HeroType.SUPPORT) {
+            return Math.max(25, attack);
+        }
+        return Math.max(10, attack / 3);
+    }
+
+    private static int defaultSpeed(HeroType type, int difficulty) {
+        int speed = 80 + difficulty * 3;
+        if (type == HeroType.ASSASSIN || type == HeroType.ARCHER) {
+            return speed + 14;
+        }
+        if (type == HeroType.TANK) {
+            return speed - 8;
+        }
+        return speed;
+    }
+
     public void addCompatibleEquipment(Equipment equipment) {
         if (equipment == null) {
             throw new IllegalArgumentException("equipment cannot be null");

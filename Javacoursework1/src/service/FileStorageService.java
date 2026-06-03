@@ -190,17 +190,34 @@ public class FileStorageService {
                 }
                 try {
                     String[] parts = line.split(DELIMITER, -1);
-                    Hero hero = new Hero(
-                            decode(parts[0]),
-                            decode(parts[1]),
-                            parseHeroType(parts[2]),
-                            parseInt(parts[3]),
-                            parseInt(parts[4]),
-                            parseInt(parts[5]),
-                            parseInt(parts[6])
-                    );
-                    addCompatibleEquipment(hero, parts[7], equipmentById);
-                    equipHeroItems(hero, parts[8], equipmentById);
+                    Hero hero;
+                    if (parts.length >= 11) {
+                        hero = new Hero(
+                                decode(parts[0]),
+                                decode(parts[1]),
+                                parseHeroType(parts[2]),
+                                parseInt(parts[3]),
+                                parseInt(parts[4]),
+                                parseInt(parts[5]),
+                                parseInt(parts[6]),
+                                parseInt(parts[7]),
+                                parseInt(parts[8])
+                        );
+                        addCompatibleEquipment(hero, parts[9], equipmentById);
+                        equipHeroItems(hero, parts[10], equipmentById);
+                    } else {
+                        hero = new Hero(
+                                decode(parts[0]),
+                                decode(parts[1]),
+                                parseHeroType(parts[2]),
+                                parseInt(parts[3]),
+                                parseInt(parts[4]),
+                                parseInt(parts[5]),
+                                parseInt(parts[6])
+                        );
+                        addCompatibleEquipment(hero, parts[7], equipmentById);
+                        equipHeroItems(hero, parts[8], equipmentById);
+                    }
                     heroes.add(hero);
                 } catch (RuntimeException e) {
                     reportBadLine(heroesFile, line, e);
@@ -333,6 +350,8 @@ public class FileStorageService {
                         String.valueOf(hero.getDefense()),
                         String.valueOf(hero.getHealth()),
                         String.valueOf(hero.getDifficulty()),
+                        String.valueOf(hero.getMagicPower()),
+                        String.valueOf(hero.getSpeed()),
                         equipmentIds(hero.getCompatibleEquipment()),
                         equipmentIds(hero.getEquippedItems())
                 ));

@@ -1,4 +1,5 @@
 import model.Admin;
+import model.BattleReport;
 import model.Equipment;
 import model.EquipmentType;
 import model.Hero;
@@ -9,24 +10,28 @@ import model.Person;
 import model.Player;
 import model.Team;
 import service.AuthenticationService;
+import service.CombatSimulator;
 import service.GameDataManager;
 import service.RankingService;
 import util.InputHelper;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
     private final GameDataManager dataManager;
     private final AuthenticationService authenticationService;
     private final RankingService rankingService;
+    private final CombatSimulator combatSimulator;
     private final InputHelper input;
 
     public Main() {
         this.dataManager = new GameDataManager();
         this.authenticationService = new AuthenticationService(dataManager);
         this.rankingService = new RankingService(dataManager);
+        this.combatSimulator = new CombatSimulator();
         this.input = new InputHelper();
     }
 
@@ -95,7 +100,7 @@ public class Main {
             System.out.println();
             System.out.println("Admin Menu - " + admin.getName());
             printCommonOptions();
-            System.out.println("7. Data management");
+            System.out.println("8. Data management");
             System.out.println("0. Logout");
 
             int choice = input.readInt("Choose: ");
@@ -119,6 +124,9 @@ public class Main {
                     showLeaderboard();
                     break;
                 case 7:
+                    launchHeroCombatSimulator();
+                    break;
+                case 8:
                     showDataManagementMenu();
                     break;
                 case 0:
@@ -144,6 +152,7 @@ public class Main {
             System.out.println("5. Hero details");
             System.out.println("6. Equipment statistics");
             System.out.println("7. Leaderboard");
+            System.out.println("8. Launch Hero Combat Simulator");
             System.out.println("0. Logout");
 
             int choice = input.readInt("Choose: ");
@@ -169,6 +178,9 @@ public class Main {
                 case 7:
                     showLeaderboard();
                     break;
+                case 8:
+                    launchHeroCombatSimulator();
+                    break;
                 case 0:
                     dataManager.saveAllData();
                     System.out.println("Player logged out.");
@@ -187,6 +199,7 @@ public class Main {
         System.out.println("4. Equipment statistics");
         System.out.println("5. Match history");
         System.out.println("6. Leaderboard");
+        System.out.println("7. Launch Hero Combat Simulator");
     }
 
     private void showPlayerLookup() {
@@ -347,6 +360,100 @@ public class Main {
         }
     }
 
+    private void launchHeroCombatSimulator() {
+        if (dataManager.getHeroes().isEmpty()) {
+            System.out.println("No heroes are available for combat simulation.");
+            return;
+        }
+        if (dataManager.getEquipment().isEmpty()) {
+            System.out.println("No equipment is available for combat simulation.");
+            return;
+        }
+
+        System.out.println();
+        System.out.println("Launch Hero Combat Simulator");
+        Hero firstHero = selectHeroForCombat("Select first hero");
+        if (firstHero == null) {
+            System.out.println("Combat simulation cancelled.");
+            return;
+        }
+        List<Equipment> firstItems = selectEquipmentForCombat(firstHero.getName());
+
+        Hero secondHero = selectHeroForCombat("Select second hero");
+        if (secondHero == null) {
+            System.out.println("Combat simulation cancelled.");
+            return;
+        }
+        List<Equipment> secondItems = selectEquipmentForCombat(secondHero.getName());
+
+        BattleReport report = combatSimulator.simulate(firstHero, firstItems, secondHero, secondItems);
+        System.out.println();
+        System.out.println(report.generateReport());
+    }
+
+    private Hero selectHeroForCombat(String title) {
+        while (true) {
+            System.out.println();
+            System.out.println(title);
+            printHeroSelectionList();
+            String keyword = input.readText("Hero ID or name, or 0 to cancel: ");
+            if ("0".equals(keyword)) {
+                return null;
+            }
+            Hero hero = dataManager.findHeroByIdOrName(keyword);
+            if (hero != null) {
+                System.out.println("Selected hero: " + hero.getDetailSummary());
+                return hero;
+            }
+            System.out.println("Hero not found. Please try again.");
+        }
+    }
+
+    private List<Equipment> selectEquipmentForCombat(String heroName) {
+        List<Equipment> selectedItems = new ArrayList<>();
+        while (true) {
+            System.out.println();
+            System.out.println("Select equipment for " + heroName);
+            System.out.println("Current selected items: " + selectedItems.size());
+            printEquipmentSelectionList();
+            String keyword = input.readText("Equipment ID or name, 0 to finish: ");
+            if ("0".equals(keyword)) {
+                return selectedItems;
+            }
+            Equipment item = dataManager.findEquipmentByIdOrName(keyword);
+            if (item == null) {
+                System.out.println("Equipment not found. Please try again.");
+                continue;
+            }
+            if (selectedItems.contains(item)) {
+                System.out.println("This equipment has already been selected.");
+                continue;
+            }
+            selectedItems.add(item);
+            System.out.println("Added equipment: " + item.getStatisticsSummary());
+        }
+    }
+
+    private void printHeroSelectionList() {
+        for (Hero hero : dataManager.getHeroes()) {
+            System.out.println("- " + hero.getId() + " | " + hero.getName() + " | " + hero.getType()
+                    + " | ATK " + hero.getAttack() + " | DEF " + hero.getDefense() + " | HP " + hero.getHealth());
+        }
+    }
+
+    private void printEquipmentSelectionList() {
+        for (Equipment item : dataManager.getEquipment()) {
+            System.out.println("- " + item.getId() + " | " + item.getName() + " | " + item.getType()
+                    + " | ATK +" + item.getAttackBonus()
+                    + " | MAG +" + item.getMagicBonus()
+                    + " | DEF +" + item.getDefenseBonus()
+                    + " | HP +" + item.getHpBonus()
+                    + " | SPD +" + item.getSpeedBonus()
+                    + " | CRIT +" + String.format("%.1f%%", item.getCritRate() * 100)
+                    + " | DODGE +" + String.format("%.1f%%", item.getDodgeRate() * 100));
+        }
+    }
+
     private void editOwnProfile(Player player) {
         String name = input.readText("New name: ");
         String password = input.readText("New password: ");
@@ -481,7 +588,9 @@ public class Main {
                 input.readInt("Attack: "),
                 input.readInt("Defense: "),
                 input.readInt("Health: "),
-                input.readInt("Difficulty 1-10: ")
+                input.readInt("Difficulty 1-10: "),
+                input.readInt("Magic power: "),
+                input.readInt("Speed: ")
         );
         dataManager.addHero(hero);
         System.out.println("Hero added.");
@@ -499,6 +608,8 @@ public class Main {
         hero.setDefense(input.readInt("New defense: "));
         hero.setHealth(input.readInt("New health: "));
         hero.setDifficulty(input.readInt("New difficulty 1-10: "));
+        hero.setMagicPower(input.readInt("New magic power: "));
+        hero.setSpeed(input.readInt("New speed: "));
         dataManager.saveAllData();
         System.out.println("Hero updated.");
     }

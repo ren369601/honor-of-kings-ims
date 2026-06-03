@@ -105,10 +105,10 @@ public class CombatSimulator {
 
     private FighterStats buildStats(Hero hero, List<Equipment> items) {
         int attack = hero.getAttack();
-        int magicPower = deriveBaseMagicPower(hero);
+        int magicPower = hero.getMagicPower();
         int defense = hero.getDefense();
         int health = hero.getHealth();
-        int speed = deriveBaseSpeed(hero);
+        int speed = hero.getSpeed();
         double critRate = deriveBaseCritRate(hero);
         double dodgeRate = deriveBaseDodgeRate(hero);
 
@@ -130,29 +130,6 @@ public class CombatSimulator {
         double power = attack + magicPower * MAGIC_POWER_WEIGHT + speed * SPEED_WEIGHT;
 
         return new FighterStats(attack, magicPower, defense, health, speed, critRate, dodgeRate, power);
-    }
-
-    private int deriveBaseMagicPower(Hero hero) {
-        switch (hero.getType()) {
-            case MAGE:
-            case SUPPORT:
-                return Math.max(25, hero.getAttack());
-            default:
-                return Math.max(10, hero.getAttack() / 3);
-        }
-    }
-
-    private int deriveBaseSpeed(Hero hero) {
-        int speed = 80 + hero.getDifficulty() * 3;
-        switch (hero.getType()) {
-            case ASSASSIN:
-            case ARCHER:
-                return speed + 14;
-            case TANK:
-                return speed - 8;
-            default:
-                return speed;
-        }
     }
 
     private double deriveBaseCritRate(Hero hero) {
