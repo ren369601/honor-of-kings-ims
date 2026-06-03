@@ -12,10 +12,12 @@ public class Hero implements Searchable, Reportable {
     private int defense;
     private int health;
     private int difficulty;
+    private int magicPower;
+    private int speed;
     private final List<Equipment> compatibleEquipment;
     private final List<Equipment> equippedItems;
 
-    public Hero(String id, String name, HeroType type, int attack, int defense, int health, int difficulty) {
+    public Hero(String id, String name, HeroType type, int attack, int defense, int health, int difficulty, int magicPower, int speed) {
         setId(id);
         setName(name);
         setType(type);
@@ -23,6 +25,8 @@ public class Hero implements Searchable, Reportable {
         setDefense(defense);
         setHealth(health);
         setDifficulty(difficulty);
+        setMagicPower(magicPower);
+        setSpeed(speed);
         this.compatibleEquipment = new ArrayList<>();
         this.equippedItems = new ArrayList<>();
     }
@@ -76,18 +80,19 @@ public class Hero implements Searchable, Reportable {
         for (Equipment equipment : equippedItems) {
             equipmentPower += equipment.getPowerScore();
         }
-        return attack * 2 + defense + health / 20 + equipmentPower;
+        return attack * 2 + defense + health / 20 + magicPower + speed / 2 + equipmentPower;
     }
 
     public String getDetailSummary() {
         return String.format(
-                "%s (%s) | ATK: %d | DEF: %d | HP: %d | Difficulty: %d | Power: %d",
+                "%s (%s) | ATK: %d | DEF: %d | HP: %d | MAG: %d | SPD: %d | Power: %d",
                 name,
                 type,
                 attack,
                 defense,
                 health,
-                difficulty,
+                magicPower,
+                speed,
                 getCombatPower()
         );
     }
@@ -162,6 +167,26 @@ public class Hero implements Searchable, Reportable {
         this.health = health;
     }
 
+    public int getHp() {
+        return getHealth();
+    }
+
+    public int getMagicPower() {
+        return magicPower;
+    }
+
+    public void setMagicPower(int magicPower) {
+        this.magicPower = requireNonNegative(magicPower, "magic power");
+    }
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public void setSpeed(int speed) {
+        this.speed = requireNonNegative(speed, "speed");
+    }
+
     public int getDifficulty() {
         return difficulty;
     }
@@ -197,6 +222,8 @@ public class Hero implements Searchable, Reportable {
                 ", attack=" + attack +
                 ", defense=" + defense +
                 ", health=" + health +
+                ", magicPower=" + magicPower +
+                ", speed=" + speed +
                 ", difficulty=" + difficulty +
                 '}';
     }
