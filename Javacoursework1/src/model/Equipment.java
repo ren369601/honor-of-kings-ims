@@ -8,12 +8,20 @@ public class Equipment implements Comparable<Equipment>, Searchable, Reportable 
     private int magicBonus;
     private int defenseBonus;
     private int healthBonus;
+
+
+    private int speedBonus;    // 移速加成
+    private double critRate;   // 暴击率 (例如 0.05 代表 5%)
+    private double dodgeRate;  // 闪避率 (例如 0.03 代表 3%)
+
     private int price;
     private int usageCount;
     private double rating;
 
+
     public Equipment(String id, String name, EquipmentType type, int attackBonus, int magicBonus,
-                     int defenseBonus, int healthBonus, int price, double rating) {
+                     int defenseBonus, int healthBonus, int speedBonus, double critRate, double dodgeRate,
+                     int price, double rating) {
         setId(id);
         setName(name);
         setType(type);
@@ -21,12 +29,16 @@ public class Equipment implements Comparable<Equipment>, Searchable, Reportable 
         setMagicBonus(magicBonus);
         setDefenseBonus(defenseBonus);
         setHealthBonus(healthBonus);
+        setSpeedBonus(speedBonus);
+        setCritRate(critRate);
+        setDodgeRate(dodgeRate);
         setPrice(price);
         setRating(rating);
     }
 
     public int getPowerScore() {
-        return attackBonus * 2 + magicBonus * 2 + defenseBonus + healthBonus / 20;
+
+        return attackBonus * 2 + magicBonus * 2 + defenseBonus + healthBonus / 20 + speedBonus;
     }
 
     public double getRankingScore() {
@@ -39,12 +51,13 @@ public class Equipment implements Comparable<Equipment>, Searchable, Reportable 
 
     public String getStatisticsSummary() {
         return String.format(
-                "%s (%s) | Power: %d | Rating: %.1f | Usage: %d | Score: %.2f",
+                "%s (%s) | Power: %d | Rating: %.1f | Usage: %d | Crit: %.1f%% | Score: %.2f",
                 name,
                 type,
                 getPowerScore(),
                 rating,
                 usageCount,
+                critRate * 100,
                 getRankingScore()
         );
     }
@@ -64,6 +77,8 @@ public class Equipment implements Comparable<Equipment>, Searchable, Reportable 
     public String generateReport() {
         return getStatisticsSummary();
     }
+
+
 
     public String getId() {
         return id;
@@ -124,6 +139,44 @@ public class Equipment implements Comparable<Equipment>, Searchable, Reportable 
         this.healthBonus = requireNonNegative(healthBonus, "health bonus");
     }
 
+
+    public int getHpBonus() {
+        return getHealthBonus();
+    }
+
+
+    public int getSpeedBonus() {
+        return speedBonus;
+    }
+
+    public void setSpeedBonus(int speedBonus) {
+        this.speedBonus = requireNonNegative(speedBonus, "speed bonus");
+    }
+
+
+    public double getCritRate() {
+        return critRate;
+    }
+
+    public void setCritRate(double critRate) {
+        if (critRate < 0.0 || critRate > 1.0) {
+            throw new IllegalArgumentException("crit rate must be between 0.0 and 1.0");
+        }
+        this.critRate = critRate;
+    }
+
+   
+    public double getDodgeRate() {
+        return dodgeRate;
+    }
+
+    public void setDodgeRate(double dodgeRate) {
+        if (dodgeRate < 0.0 || dodgeRate > 1.0) {
+            throw new IllegalArgumentException("dodge rate must be between 0.0 and 1.0");
+        }
+        this.dodgeRate = dodgeRate;
+    }
+
     public int getPrice() {
         return price;
     }
@@ -172,6 +225,9 @@ public class Equipment implements Comparable<Equipment>, Searchable, Reportable 
                 ", price=" + price +
                 ", rating=" + rating +
                 ", usageCount=" + usageCount +
+                ", speedBonus=" + speedBonus +
+                ", critRate=" + critRate +
+                ", dodgeRate=" + dodgeRate +
                 '}';
     }
 
@@ -192,3 +248,4 @@ public class Equipment implements Comparable<Equipment>, Searchable, Reportable 
         return id.toLowerCase().hashCode();
     }
 }
+
