@@ -19,6 +19,15 @@ public class BattleReport implements Reportable {
         this.totalRounds = 0;
     }
 
+    public BattleReport(String heroAName, String heroBName, String winnerName, int totalRounds, List<String> combatLogs) {
+        this.matchId = "SIM-" + System.currentTimeMillis();
+        this.heroAName = heroAName;
+        this.heroBName = heroBName;
+        this.winnerName = winnerName;
+        this.totalRounds = totalRounds;
+        this.combatLogs = new ArrayList<>(combatLogs);
+    }
+
     public void addLog(String log) {
         this.combatLogs.add(log);
     }

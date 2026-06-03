@@ -139,18 +139,37 @@ public class FileStorageService {
                 }
                 try {
                     String[] parts = line.split(DELIMITER, -1);
-                    Equipment item = new Equipment(
-                            decode(parts[0]),
-                            decode(parts[1]),
-                            parseEquipmentType(parts[2]),
-                            parseInt(parts[3]),
-                            parseInt(parts[4]),
-                            parseInt(parts[5]),
-                            parseInt(parts[6]),
-                            parseInt(parts[7]),
-                            parseDouble(parts[8])
-                    );
-                    item.setUsageCount(parseInt(parts[9]));
+                    Equipment item;
+                    if (parts.length >= 13) {
+                        item = new Equipment(
+                                decode(parts[0]),
+                                decode(parts[1]),
+                                parseEquipmentType(parts[2]),
+                                parseInt(parts[3]),
+                                parseInt(parts[4]),
+                                parseInt(parts[5]),
+                                parseInt(parts[6]),
+                                parseInt(parts[7]),
+                                parseDouble(parts[8]),
+                                parseDouble(parts[9]),
+                                parseInt(parts[10]),
+                                parseDouble(parts[11])
+                        );
+                        item.setUsageCount(parseInt(parts[12]));
+                    } else {
+                        item = new Equipment(
+                                decode(parts[0]),
+                                decode(parts[1]),
+                                parseEquipmentType(parts[2]),
+                                parseInt(parts[3]),
+                                parseInt(parts[4]),
+                                parseInt(parts[5]),
+                                parseInt(parts[6]),
+                                parseInt(parts[7]),
+                                parseDouble(parts[8])
+                        );
+                        item.setUsageCount(parseInt(parts[9]));
+                    }
                     equipment.add(item);
                 } catch (RuntimeException e) {
                     reportBadLine(equipmentFile, line, e);
@@ -291,6 +310,9 @@ public class FileStorageService {
                         String.valueOf(item.getMagicBonus()),
                         String.valueOf(item.getDefenseBonus()),
                         String.valueOf(item.getHealthBonus()),
+                        String.valueOf(item.getSpeedBonus()),
+                        String.valueOf(item.getCritRate()),
+                        String.valueOf(item.getDodgeRate()),
                         String.valueOf(item.getPrice()),
                         String.valueOf(item.getRating()),
                         String.valueOf(item.getUsageCount())

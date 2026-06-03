@@ -36,6 +36,42 @@ public class Equipment implements Comparable<Equipment>, Searchable, Reportable 
         setRating(rating);
     }
 
+    public Equipment(String id, String name, EquipmentType type, int attackBonus, int magicBonus,
+                     int defenseBonus, int healthBonus, int price, double rating) {
+        this(id, name, type, attackBonus, magicBonus, defenseBonus, healthBonus,
+                defaultSpeedBonus(type), defaultCritRate(type), defaultDodgeRate(type), price, rating);
+    }
+
+    private static int defaultSpeedBonus(EquipmentType type) {
+        if (type == EquipmentType.MOVEMENT) {
+            return 18;
+        }
+        if (type == EquipmentType.JUNGLE) {
+            return 8;
+        }
+        return 0;
+    }
+
+    private static double defaultCritRate(EquipmentType type) {
+        if (type == EquipmentType.ATTACK) {
+            return 0.06;
+        }
+        if (type == EquipmentType.JUNGLE) {
+            return 0.04;
+        }
+        return 0.0;
+    }
+
+    private static double defaultDodgeRate(EquipmentType type) {
+        if (type == EquipmentType.MOVEMENT) {
+            return 0.04;
+        }
+        if (type == EquipmentType.DEFENSE) {
+            return 0.02;
+        }
+        return 0.0;
+    }
+
     public int getPowerScore() {
 
         return attackBonus * 2 + magicBonus * 2 + defenseBonus + healthBonus / 20 + speedBonus;
@@ -165,7 +201,7 @@ public class Equipment implements Comparable<Equipment>, Searchable, Reportable 
         this.critRate = critRate;
     }
 
-   
+
     public double getDodgeRate() {
         return dodgeRate;
     }
@@ -248,4 +284,3 @@ public class Equipment implements Comparable<Equipment>, Searchable, Reportable 
         return id.toLowerCase().hashCode();
     }
 }
-

@@ -521,6 +521,9 @@ public class Main {
                 input.readInt("Magic bonus: "),
                 input.readInt("Defense bonus: "),
                 input.readInt("Health bonus: "),
+                input.readInt("Speed bonus: "),
+                input.readDouble("Crit rate 0-1: "),
+                input.readDouble("Dodge rate 0-1: "),
                 input.readInt("Price: "),
                 input.readDouble("Rating 0-5: ")
         );
@@ -540,6 +543,9 @@ public class Main {
         item.setMagicBonus(input.readInt("New magic bonus: "));
         item.setDefenseBonus(input.readInt("New defense bonus: "));
         item.setHealthBonus(input.readInt("New health bonus: "));
+        item.setSpeedBonus(input.readInt("New speed bonus: "));
+        item.setCritRate(input.readDouble("New crit rate 0-1: "));
+        item.setDodgeRate(input.readDouble("New dodge rate 0-1: "));
         item.setPrice(input.readInt("New price: "));
         item.setRating(input.readDouble("New rating 0-5: "));
         dataManager.saveAllData();
