@@ -5,13 +5,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class MatchRecord {
-    public enum MatchResult {
-        TEAM_A_WIN,
-        TEAM_B_WIN,
-        DRAW
-    }
-
+public class MatchRecord implements Searchable, Reportable {
     private String id;
     private LocalDate date;
     private Team teamA;
@@ -72,10 +66,7 @@ public class MatchRecord {
         if (!involvesTeam(team)) {
             return "Not in match";
         }
-        if (result == MatchResult.DRAW) {
-            return "Draw";
-        }
-        boolean teamAWon = result == MatchResult.TEAM_A_WIN;
+        boolean teamAWon = result == MatchResult.WIN;
         boolean requestedTeamIsA = teamA.equals(team);
         return teamAWon == requestedTeamIsA ? "Win" : "Loss";
     }
@@ -107,6 +98,24 @@ public class MatchRecord {
                 result,
                 id
         );
+    }
+
+    @Override
+    public boolean matches(String keyword) {
+        if (keyword == null) {
+            return false;
+        }
+        String normalizedKeyword = keyword.trim().toLowerCase();
+        return id.toLowerCase().contains(normalizedKeyword)
+                || date.toString().contains(normalizedKeyword)
+                || teamA.getName().toLowerCase().contains(normalizedKeyword)
+                || teamB.getName().toLowerCase().contains(normalizedKeyword)
+                || result.name().toLowerCase().contains(normalizedKeyword);
+    }
+
+    @Override
+    public String generateReport() {
+        return getSummary();
     }
 
     public String getId() {

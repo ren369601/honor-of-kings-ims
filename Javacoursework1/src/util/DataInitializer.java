@@ -2,8 +2,11 @@ package util;
 
 import model.Admin;
 import model.Equipment;
+import model.EquipmentType;
 import model.Hero;
+import model.HeroType;
 import model.MatchRecord;
+import model.MatchResult;
 import model.Player;
 import model.Team;
 
@@ -38,46 +41,46 @@ public class DataInitializer {
 
     private List<Equipment> createEquipment() {
         List<Equipment> equipment = new ArrayList<>();
-        equipment.add(new Equipment("E001", "Shadow Blade", Equipment.EquipmentType.ATTACK, 85, 0, 0, 0, 2070, 4.7));
-        equipment.add(new Equipment("E002", "Storm Bow", Equipment.EquipmentType.ATTACK, 70, 0, 0, 0, 1840, 4.4));
-        equipment.add(new Equipment("E003", "Dawn Breaker", Equipment.EquipmentType.ATTACK, 90, 0, 0, 0, 3400, 4.8));
-        equipment.add(new Equipment("E004", "Piercing Spear", Equipment.EquipmentType.ATTACK, 60, 0, 10, 0, 1940, 4.2));
-        equipment.add(new Equipment("E005", "Arcane Staff", Equipment.EquipmentType.MAGIC, 0, 90, 0, 0, 2300, 4.6));
-        equipment.add(new Equipment("E006", "Frozen Orb", Equipment.EquipmentType.MAGIC, 0, 70, 20, 300, 2100, 4.3));
-        equipment.add(new Equipment("E007", "Void Tome", Equipment.EquipmentType.MAGIC, 0, 85, 0, 0, 2240, 4.5));
-        equipment.add(new Equipment("E008", "Echo Wand", Equipment.EquipmentType.MAGIC, 0, 75, 0, 100, 2150, 4.1));
-        equipment.add(new Equipment("E009", "Guardian Armor", Equipment.EquipmentType.DEFENSE, 0, 0, 90, 900, 2180, 4.5));
-        equipment.add(new Equipment("E010", "Phoenix Shield", Equipment.EquipmentType.DEFENSE, 0, 0, 75, 1000, 2350, 4.6));
-        equipment.add(new Equipment("E011", "Stone Mantle", Equipment.EquipmentType.DEFENSE, 0, 0, 100, 600, 1960, 4.0));
-        equipment.add(new Equipment("E012", "Iron Heart", Equipment.EquipmentType.DEFENSE, 0, 0, 80, 800, 2050, 4.2));
-        equipment.add(new Equipment("E013", "Swift Boots", Equipment.EquipmentType.MOVEMENT, 20, 0, 0, 0, 710, 4.1));
-        equipment.add(new Equipment("E014", "Calm Boots", Equipment.EquipmentType.MOVEMENT, 0, 20, 10, 0, 710, 4.0));
-        equipment.add(new Equipment("E015", "Hunter Knife", Equipment.EquipmentType.JUNGLE, 45, 0, 0, 0, 750, 4.2));
-        equipment.add(new Equipment("E016", "Jungle Axe", Equipment.EquipmentType.JUNGLE, 55, 0, 20, 250, 1750, 4.4));
-        equipment.add(new Equipment("E017", "Support Gem", Equipment.EquipmentType.SUPPORT, 0, 20, 20, 500, 1200, 4.3));
-        equipment.add(new Equipment("E018", "Healing Bell", Equipment.EquipmentType.SUPPORT, 0, 30, 30, 600, 1800, 4.5));
-        equipment.add(new Equipment("E019", "Blood Fang", Equipment.EquipmentType.ATTACK, 75, 0, 0, 200, 2000, 4.4));
-        equipment.add(new Equipment("E020", "Sage Cloak", Equipment.EquipmentType.MAGIC, 0, 65, 40, 500, 2080, 4.2));
+        equipment.add(new Equipment("E001", "Shadow Blade", EquipmentType.ATTACK, 85, 0, 0, 0, 2070, 4.7));
+        equipment.add(new Equipment("E002", "Storm Bow", EquipmentType.ATTACK, 70, 0, 0, 0, 1840, 4.4));
+        equipment.add(new Equipment("E003", "Dawn Breaker", EquipmentType.ATTACK, 90, 0, 0, 0, 3400, 4.8));
+        equipment.add(new Equipment("E004", "Piercing Spear", EquipmentType.ATTACK, 60, 0, 10, 0, 1940, 4.2));
+        equipment.add(new Equipment("E005", "Arcane Staff", EquipmentType.MAGIC, 0, 90, 0, 0, 2300, 4.6));
+        equipment.add(new Equipment("E006", "Frozen Orb", EquipmentType.MAGIC, 0, 70, 20, 300, 2100, 4.3));
+        equipment.add(new Equipment("E007", "Void Tome", EquipmentType.MAGIC, 0, 85, 0, 0, 2240, 4.5));
+        equipment.add(new Equipment("E008", "Echo Wand", EquipmentType.MAGIC, 0, 75, 0, 100, 2150, 4.1));
+        equipment.add(new Equipment("E009", "Guardian Armor", EquipmentType.DEFENSE, 0, 0, 90, 900, 2180, 4.5));
+        equipment.add(new Equipment("E010", "Phoenix Shield", EquipmentType.DEFENSE, 0, 0, 75, 1000, 2350, 4.6));
+        equipment.add(new Equipment("E011", "Stone Mantle", EquipmentType.DEFENSE, 0, 0, 100, 600, 1960, 4.0));
+        equipment.add(new Equipment("E012", "Iron Heart", EquipmentType.DEFENSE, 0, 0, 80, 800, 2050, 4.2));
+        equipment.add(new Equipment("E013", "Swift Boots", EquipmentType.MOVEMENT, 20, 0, 0, 0, 710, 4.1));
+        equipment.add(new Equipment("E014", "Calm Boots", EquipmentType.MOVEMENT, 0, 20, 10, 0, 710, 4.0));
+        equipment.add(new Equipment("E015", "Hunter Knife", EquipmentType.JUNGLE, 45, 0, 0, 0, 750, 4.2));
+        equipment.add(new Equipment("E016", "Jungle Axe", EquipmentType.JUNGLE, 55, 0, 20, 250, 1750, 4.4));
+        equipment.add(new Equipment("E017", "Support Gem", EquipmentType.DEFENSE, 0, 20, 20, 500, 1200, 4.3));
+        equipment.add(new Equipment("E018", "Healing Bell", EquipmentType.MAGIC, 0, 30, 30, 600, 1800, 4.5));
+        equipment.add(new Equipment("E019", "Blood Fang", EquipmentType.ATTACK, 75, 0, 0, 200, 2000, 4.4));
+        equipment.add(new Equipment("E020", "Sage Cloak", EquipmentType.MAGIC, 0, 65, 40, 500, 2080, 4.2));
         return equipment;
     }
 
     private List<Hero> createHeroes() {
         List<Hero> heroes = new ArrayList<>();
-        heroes.add(new Hero("H001", "Li Bai", Hero.HeroType.ASSASSIN, 92, 45, 3300, 8));
-        heroes.add(new Hero("H002", "Han Xin", Hero.HeroType.ASSASSIN, 88, 42, 3400, 9));
-        heroes.add(new Hero("H003", "Zhao Yun", Hero.HeroType.FIGHTER, 82, 65, 3900, 6));
-        heroes.add(new Hero("H004", "Lu Bu", Hero.HeroType.FIGHTER, 90, 70, 4200, 7));
-        heroes.add(new Hero("H005", "Diaochan", Hero.HeroType.MAGE, 55, 40, 3100, 8));
-        heroes.add(new Hero("H006", "Angela", Hero.HeroType.MAGE, 50, 38, 3000, 5));
-        heroes.add(new Hero("H007", "Hou Yi", Hero.HeroType.MARKSMAN, 86, 35, 3200, 4));
-        heroes.add(new Hero("H008", "Sun Shangxiang", Hero.HeroType.MARKSMAN, 90, 36, 3150, 6));
-        heroes.add(new Hero("H009", "Zhang Fei", Hero.HeroType.TANK, 58, 90, 5200, 5));
-        heroes.add(new Hero("H010", "Lian Po", Hero.HeroType.TANK, 60, 95, 5400, 4));
-        heroes.add(new Hero("H011", "Cai Wenji", Hero.HeroType.SUPPORT, 35, 45, 3600, 3));
-        heroes.add(new Hero("H012", "Da Qiao", Hero.HeroType.SUPPORT, 42, 48, 3500, 6));
-        heroes.add(new Hero("H013", "Mulan", Hero.HeroType.FIGHTER, 84, 60, 3800, 8));
-        heroes.add(new Hero("H014", "Mai Shiranui", Hero.HeroType.MAGE, 62, 35, 3050, 9));
-        heroes.add(new Hero("H015", "Marco Polo", Hero.HeroType.MARKSMAN, 83, 34, 3100, 7));
+        heroes.add(new Hero("H001", "Li Bai", HeroType.ASSASSIN, 92, 45, 3300, 8));
+        heroes.add(new Hero("H002", "Han Xin", HeroType.ASSASSIN, 88, 42, 3400, 9));
+        heroes.add(new Hero("H003", "Zhao Yun", HeroType.WARRIOR, 82, 65, 3900, 6));
+        heroes.add(new Hero("H004", "Lu Bu", HeroType.WARRIOR, 90, 70, 4200, 7));
+        heroes.add(new Hero("H005", "Diaochan", HeroType.MAGE, 55, 40, 3100, 8));
+        heroes.add(new Hero("H006", "Angela", HeroType.MAGE, 50, 38, 3000, 5));
+        heroes.add(new Hero("H007", "Hou Yi", HeroType.ARCHER, 86, 35, 3200, 4));
+        heroes.add(new Hero("H008", "Sun Shangxiang", HeroType.ARCHER, 90, 36, 3150, 6));
+        heroes.add(new Hero("H009", "Zhang Fei", HeroType.TANK, 58, 90, 5200, 5));
+        heroes.add(new Hero("H010", "Lian Po", HeroType.TANK, 60, 95, 5400, 4));
+        heroes.add(new Hero("H011", "Cai Wenji", HeroType.SUPPORT, 35, 45, 3600, 3));
+        heroes.add(new Hero("H012", "Da Qiao", HeroType.SUPPORT, 42, 48, 3500, 6));
+        heroes.add(new Hero("H013", "Mulan", HeroType.WARRIOR, 84, 60, 3800, 8));
+        heroes.add(new Hero("H014", "Mai Shiranui", HeroType.MAGE, 62, 35, 3050, 9));
+        heroes.add(new Hero("H015", "Marco Polo", HeroType.ARCHER, 83, 34, 3100, 7));
         return heroes;
     }
 
@@ -152,20 +155,20 @@ public class DataInitializer {
         Team phoenix = teams.get(1);
         Team tiger = teams.get(2);
 
-        matches.add(createMatch("M001", LocalDate.of(2026, 5, 1), dragon, phoenix, MatchRecord.MatchResult.TEAM_A_WIN));
-        matches.add(createMatch("M002", LocalDate.of(2026, 5, 3), phoenix, tiger, MatchRecord.MatchResult.TEAM_B_WIN));
-        matches.add(createMatch("M003", LocalDate.of(2026, 5, 5), tiger, dragon, MatchRecord.MatchResult.TEAM_A_WIN));
-        matches.add(createMatch("M004", LocalDate.of(2026, 5, 8), dragon, tiger, MatchRecord.MatchResult.TEAM_B_WIN));
-        matches.add(createMatch("M005", LocalDate.of(2026, 5, 10), phoenix, dragon, MatchRecord.MatchResult.TEAM_A_WIN));
-        matches.add(createMatch("M006", LocalDate.of(2026, 5, 12), tiger, phoenix, MatchRecord.MatchResult.TEAM_B_WIN));
-        matches.add(createMatch("M007", LocalDate.of(2026, 5, 15), dragon, phoenix, MatchRecord.MatchResult.DRAW));
-        matches.add(createMatch("M008", LocalDate.of(2026, 5, 18), phoenix, tiger, MatchRecord.MatchResult.TEAM_A_WIN));
-        matches.add(createMatch("M009", LocalDate.of(2026, 5, 21), tiger, dragon, MatchRecord.MatchResult.TEAM_B_WIN));
-        matches.add(createMatch("M010", LocalDate.of(2026, 5, 25), dragon, tiger, MatchRecord.MatchResult.TEAM_A_WIN));
+        matches.add(createMatch("M001", LocalDate.of(2026, 5, 1), dragon, phoenix, MatchResult.WIN));
+        matches.add(createMatch("M002", LocalDate.of(2026, 5, 3), phoenix, tiger, MatchResult.LOSS));
+        matches.add(createMatch("M003", LocalDate.of(2026, 5, 5), tiger, dragon, MatchResult.WIN));
+        matches.add(createMatch("M004", LocalDate.of(2026, 5, 8), dragon, tiger, MatchResult.LOSS));
+        matches.add(createMatch("M005", LocalDate.of(2026, 5, 10), phoenix, dragon, MatchResult.WIN));
+        matches.add(createMatch("M006", LocalDate.of(2026, 5, 12), tiger, phoenix, MatchResult.LOSS));
+        matches.add(createMatch("M007", LocalDate.of(2026, 5, 15), dragon, phoenix, MatchResult.WIN));
+        matches.add(createMatch("M008", LocalDate.of(2026, 5, 18), phoenix, tiger, MatchResult.WIN));
+        matches.add(createMatch("M009", LocalDate.of(2026, 5, 21), tiger, dragon, MatchResult.LOSS));
+        matches.add(createMatch("M010", LocalDate.of(2026, 5, 25), dragon, tiger, MatchResult.WIN));
         return matches;
     }
 
-    private MatchRecord createMatch(String id, LocalDate date, Team teamA, Team teamB, MatchRecord.MatchResult result) {
+    private MatchRecord createMatch(String id, LocalDate date, Team teamA, Team teamB, MatchResult result) {
         MatchRecord match = new MatchRecord(id, date, teamA, teamB, result);
         addTeamHeroPicks(match, teamA);
         addTeamHeroPicks(match, teamB);

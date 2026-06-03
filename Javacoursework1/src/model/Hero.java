@@ -4,16 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Hero {
-    public enum HeroType {
-        ASSASSIN,
-        FIGHTER,
-        MAGE,
-        MARKSMAN,
-        SUPPORT,
-        TANK
-    }
-
+public class Hero implements Searchable, Reportable {
     private String id;
     private String name;
     private HeroType type;
@@ -99,6 +90,22 @@ public class Hero {
                 difficulty,
                 getCombatPower()
         );
+    }
+
+    @Override
+    public boolean matches(String keyword) {
+        if (keyword == null) {
+            return false;
+        }
+        String normalizedKeyword = keyword.trim().toLowerCase();
+        return id.toLowerCase().contains(normalizedKeyword)
+                || name.toLowerCase().contains(normalizedKeyword)
+                || type.name().toLowerCase().contains(normalizedKeyword);
+    }
+
+    @Override
+    public String generateReport() {
+        return getDetailSummary();
     }
 
     public String getId() {

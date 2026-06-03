@@ -2,12 +2,7 @@ package model;
 
 import java.util.Objects;
 
-public abstract class Person {
-    public enum Role {
-        ADMIN,
-        PLAYER
-    }
-
+public abstract class Person implements Searchable, Reportable {
     private String id;
     private String name;
     private String password;
@@ -26,6 +21,22 @@ public abstract class Person {
 
     public String getBasicInfo() {
         return String.format("[%s] %s (%s)", id, name, role);
+    }
+
+    @Override
+    public boolean matches(String keyword) {
+        if (keyword == null) {
+            return false;
+        }
+        String normalizedKeyword = keyword.trim().toLowerCase();
+        return id.toLowerCase().contains(normalizedKeyword)
+                || name.toLowerCase().contains(normalizedKeyword)
+                || role.name().toLowerCase().contains(normalizedKeyword);
+    }
+
+    @Override
+    public String generateReport() {
+        return getBasicInfo();
     }
 
     public boolean isAdmin() {

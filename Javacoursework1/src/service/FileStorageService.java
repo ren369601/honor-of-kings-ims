@@ -2,8 +2,11 @@ package service;
 
 import model.Admin;
 import model.Equipment;
+import model.EquipmentType;
 import model.Hero;
+import model.HeroType;
 import model.MatchRecord;
+import model.MatchResult;
 import model.Player;
 import model.Team;
 import util.DataInitializer;
@@ -139,7 +142,7 @@ public class FileStorageService {
                     Equipment item = new Equipment(
                             decode(parts[0]),
                             decode(parts[1]),
-                            Equipment.EquipmentType.valueOf(parts[2]),
+                            parseEquipmentType(parts[2]),
                             parseInt(parts[3]),
                             parseInt(parts[4]),
                             parseInt(parts[5]),
@@ -171,7 +174,7 @@ public class FileStorageService {
                     Hero hero = new Hero(
                             decode(parts[0]),
                             decode(parts[1]),
-                            Hero.HeroType.valueOf(parts[2]),
+                            parseHeroType(parts[2]),
                             parseInt(parts[3]),
                             parseInt(parts[4]),
                             parseInt(parts[5]),
@@ -256,7 +259,7 @@ public class FileStorageService {
                             LocalDate.parse(parts[1]),
                             teamA,
                             teamB,
-                            MatchRecord.MatchResult.valueOf(parts[4])
+                            parseMatchResult(parts[4])
                     );
                     addHeroPicks(match, parts[5], playerById, heroById);
                     matches.add(match);
@@ -538,6 +541,36 @@ public class FileStorageService {
 
     private double parseDouble(String value) {
         return Double.parseDouble(value.trim());
+    }
+
+    private HeroType parseHeroType(String value) {
+        String normalized = value.trim().toUpperCase();
+        if ("FIGHTER".equals(normalized)) {
+            return HeroType.WARRIOR;
+        }
+        if ("MARKSMAN".equals(normalized)) {
+            return HeroType.ARCHER;
+        }
+        return HeroType.valueOf(normalized);
+    }
+
+    private EquipmentType parseEquipmentType(String value) {
+        String normalized = value.trim().toUpperCase();
+        if ("SUPPORT".equals(normalized)) {
+            return EquipmentType.DEFENSE;
+        }
+        return EquipmentType.valueOf(normalized);
+    }
+
+    private MatchResult parseMatchResult(String value) {
+        String normalized = value.trim().toUpperCase();
+        if ("TEAM_A_WIN".equals(normalized) || "WIN".equals(normalized) || "DRAW".equals(normalized)) {
+            return MatchResult.WIN;
+        }
+        if ("TEAM_B_WIN".equals(normalized) || "LOSS".equals(normalized)) {
+            return MatchResult.LOSS;
+        }
+        return MatchResult.valueOf(normalized);
     }
 
     private String encode(String value) {

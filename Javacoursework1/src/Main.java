@@ -1,7 +1,10 @@
 import model.Admin;
 import model.Equipment;
+import model.EquipmentType;
 import model.Hero;
+import model.HeroType;
 import model.MatchRecord;
+import model.MatchResult;
 import model.Person;
 import model.Player;
 import model.Team;
@@ -607,19 +610,19 @@ public class Main {
         }
     }
 
-    private Hero.HeroType readHeroType() {
-        System.out.println("Hero types: ASSASSIN, FIGHTER, MAGE, MARKSMAN, SUPPORT, TANK");
-        return Hero.HeroType.valueOf(input.readText("Hero type: ").toUpperCase());
+    private HeroType readHeroType() {
+        System.out.println("Hero types: MAGE, TANK, ASSASSIN, WARRIOR, ARCHER, SUPPORT");
+        return HeroType.valueOf(input.readText("Hero type: ").toUpperCase());
     }
 
-    private Equipment.EquipmentType readEquipmentType() {
-        System.out.println("Equipment types: ATTACK, MAGIC, DEFENSE, MOVEMENT, JUNGLE, SUPPORT");
-        return Equipment.EquipmentType.valueOf(input.readText("Equipment type: ").toUpperCase());
+    private EquipmentType readEquipmentType() {
+        System.out.println("Equipment types: ATTACK, DEFENSE, MAGIC, MOVEMENT, JUNGLE");
+        return EquipmentType.valueOf(input.readText("Equipment type: ").toUpperCase());
     }
 
-    private MatchRecord.MatchResult readMatchResult() {
-        System.out.println("Results: TEAM_A_WIN, TEAM_B_WIN, DRAW");
-        return MatchRecord.MatchResult.valueOf(input.readText("Result: ").toUpperCase());
+    private MatchResult readMatchResult() {
+        System.out.println("Results from Team A perspective: WIN, LOSS");
+        return MatchResult.valueOf(input.readText("Result: ").toUpperCase());
     }
 
     private LocalDate readDate() {

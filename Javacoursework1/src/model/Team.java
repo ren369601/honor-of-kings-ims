@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-public class Team {
+public class Team implements Searchable, Reportable {
     private String id;
     private String name;
     private final List<Player> members;
@@ -106,6 +106,21 @@ public class Team {
                 getWinRate(),
                 topPlayerName
         );
+    }
+
+    @Override
+    public boolean matches(String keyword) {
+        if (keyword == null) {
+            return false;
+        }
+        String normalizedKeyword = keyword.trim().toLowerCase();
+        return id.toLowerCase().contains(normalizedKeyword)
+                || name.toLowerCase().contains(normalizedKeyword);
+    }
+
+    @Override
+    public String generateReport() {
+        return getOverview();
     }
 
     public void recordWin() {

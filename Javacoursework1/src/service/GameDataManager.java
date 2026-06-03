@@ -4,6 +4,7 @@ import model.Admin;
 import model.Equipment;
 import model.Hero;
 import model.MatchRecord;
+import model.MatchResult;
 import model.Person;
 import model.Player;
 import model.Team;
@@ -293,7 +294,7 @@ public class GameDataManager {
     }
 
     public MatchRecord createSimpleMatch(String id, LocalDate date, Team teamA, Team teamB,
-                                         MatchRecord.MatchResult result) {
+                                         MatchResult result) {
         MatchRecord match = new MatchRecord(id, date, teamA, teamB, result);
         addDefaultPicks(match, teamA);
         addDefaultPicks(match, teamB);

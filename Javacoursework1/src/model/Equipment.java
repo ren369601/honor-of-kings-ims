@@ -1,15 +1,6 @@
 package model;
 
-public class Equipment implements Comparable<Equipment> {
-    public enum EquipmentType {
-        ATTACK,
-        MAGIC,
-        DEFENSE,
-        MOVEMENT,
-        JUNGLE,
-        SUPPORT
-    }
-
+public class Equipment implements Comparable<Equipment>, Searchable, Reportable {
     private String id;
     private String name;
     private EquipmentType type;
@@ -56,6 +47,22 @@ public class Equipment implements Comparable<Equipment> {
                 usageCount,
                 getRankingScore()
         );
+    }
+
+    @Override
+    public boolean matches(String keyword) {
+        if (keyword == null) {
+            return false;
+        }
+        String normalizedKeyword = keyword.trim().toLowerCase();
+        return id.toLowerCase().contains(normalizedKeyword)
+                || name.toLowerCase().contains(normalizedKeyword)
+                || type.name().toLowerCase().contains(normalizedKeyword);
+    }
+
+    @Override
+    public String generateReport() {
+        return getStatisticsSummary();
     }
 
     public String getId() {
