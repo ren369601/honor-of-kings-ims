@@ -69,8 +69,18 @@ public class FileStorageService {
             List<Team> teams = loadTeams(playerById);
             Map<String, Team> teamById = mapTeamsById(teams);
             List<MatchRecord> matches = loadMatches(teamById, playerById, heroById);
+            DataInitializer.InitialData loadedData = new DataInitializer.InitialData(
+                    admins, players, teams, heroes, equipment, matches
+            );
+            if (!hasRequiredMinimumData(loadedData)) {
+                System.out.println("Persistent data is incomplete. Default data will be restored.");
+                DataInitializer.InitialData defaultData = new DataInitializer().createInitialData();
+                saveAllData(defaultData.getAdmins(), defaultData.getPlayers(), defaultData.getTeams(),
+                        defaultData.getHeroes(), defaultData.getEquipment(), defaultData.getMatches());
+                return defaultData;
+            }
 
-            return new DataInitializer.InitialData(admins, players, teams, heroes, equipment, matches);
+            return loadedData;
         } catch (IOException e) {
             System.out.println("File loading failed: " + e.getMessage());
             DataInitializer.InitialData defaultData = new DataInitializer().createInitialData();
@@ -108,6 +118,15 @@ public class FileStorageService {
                 || !Files.exists(equipmentFile)
                 || !Files.exists(teamsFile)
                 || !Files.exists(matchesFile);
+    }
+
+    private boolean hasRequiredMinimumData(DataInitializer.InitialData data) {
+        return !data.getAdmins().isEmpty()
+                && data.getPlayers().size() >= 10
+                && data.getHeroes().size() >= 15
+                && data.getEquipment().size() >= 20
+                && data.getTeams().size() >= 3
+                && data.getMatches().size() >= 10;
     }
 
     private List<Admin> loadAdmins() throws IOException {

@@ -485,7 +485,8 @@ public class Main {
             System.out.println("11. Edit team");
             System.out.println("12. Delete team");
             System.out.println("13. Add match record");
-            System.out.println("14. Delete match record");
+            System.out.println("14. Edit match record");
+            System.out.println("15. Delete match record");
             System.out.println("0. Back");
 
             int choice = input.readInt("Choose: ");
@@ -531,6 +532,9 @@ public class Main {
                         addMatch();
                         break;
                     case 14:
+                        editMatch();
+                        break;
+                    case 15:
                         deleteMatch();
                         break;
                     case 0:
@@ -716,6 +720,77 @@ public class Main {
         MatchRecord match = dataManager.createSimpleMatch(id, date, teamA, teamB, readMatchResult());
         dataManager.addMatch(match);
         System.out.println("Match record added.");
+    }
+
+    private void editMatch() {
+        String matchId = input.readText("Match ID to edit: ");
+        MatchRecord match = dataManager.findMatchById(matchId);
+        if (match == null) {
+            System.out.println("Match record not found. Returning to menu.");
+            return;
+        }
+
+        System.out.println("Current match: " + match.getSummary());
+        String dateInput = input.readText("New date yyyy-MM-dd, or press Enter to keep " + match.getDate() + ": ");
+        if (!dateInput.isEmpty()) {
+            try {
+                match.setDate(LocalDate.parse(dateInput));
+                System.out.println("Match date updated.");
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date format. Original date was kept.");
+            }
+        }
+
+        MatchResult updatedResult = readOptionalMatchResult(match.getResult());
+        match.setResult(updatedResult);
+
+        if (input.confirm("Edit hero picks for this match?")) {
+            editHeroPicksForMatch(match);
+        }
+
+        dataManager.saveAllData();
+        System.out.println("Match record updated successfully.");
+    }
+
+    private MatchResult readOptionalMatchResult(MatchResult currentResult) {
+        while (true) {
+            String resultInput = input.readText("New result WIN/LOSS, or press Enter to keep " + currentResult + ": ");
+            if (resultInput.isEmpty()) {
+                return currentResult;
+            }
+            try {
+                return MatchResult.valueOf(resultInput.toUpperCase());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid match result. Please enter WIN or LOSS.");
+            }
+        }
+    }
+
+    private void editHeroPicksForMatch(MatchRecord match) {
+        System.out.println("Team A: " + match.getTeamA().getName());
+        editHeroPicksForTeam(match, match.getTeamA());
+        System.out.println("Team B: " + match.getTeamB().getName());
+        editHeroPicksForTeam(match, match.getTeamB());
+    }
+
+    private void editHeroPicksForTeam(MatchRecord match, Team team) {
+        for (Player player : team.getMembers()) {
+            Hero currentHero = match.getHeroPickedBy(player);
+            String currentHeroName = currentHero == null ? "No current hero" : currentHero.getName();
+            String heroInput = input.readText(
+                    "New hero ID or name for " + player.getName() + ", or press Enter to keep " + currentHeroName + ": "
+            );
+            if (heroInput.isEmpty()) {
+                continue;
+            }
+            Hero newHero = dataManager.findHeroByIdOrName(heroInput);
+            if (newHero == null) {
+                System.out.println("Hero not found. The original hero pick was kept for " + player.getName() + ".");
+                continue;
+            }
+            match.addHeroPick(player, newHero);
+            System.out.println(player.getName() + " now uses " + newHero.getName() + ".");
+        }
     }
 
     private void deleteMatch() {
