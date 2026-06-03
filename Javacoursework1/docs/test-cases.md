@@ -1,19 +1,81 @@
-- Function: Authentication [cite: 426]
-- Input: Admin ID "A001", Password "admin123"
-- Expected: Redirect to Admin Menu with full CRUD access [cite: 426]
-- Actual: Redirected to Admin Menu successfully.
+# Test Cases for Honor of Kings Information Management System
+
+## TC01: User Role Authentication
+- Function: User Role Authentication
+- Input: Login with Admin ID `A001` and password `admin123`.
+- Expected: The system authenticates the account before showing any main menu and redirects the user to the Admin Menu with data management access.
+- Actual: The system displayed `Login successful`, verified the user as Admin, and entered the administrator menu.
 - Result: Pass
+- Bug Found: None
 
 ## TC02: Interface Search Polymorphism
-- Function: Player Lookup [cite: 426]
-- Input: Global Search Keyword "MAGE"
-- Expected: Searchable interface filter matches and lists all Mage heroes [cite: 75]
-- Actual: Displayed all qualified heroes correctly.
+- Function: Interface Search Polymorphism
+- Input: Use keyword `MAGE` against objects implementing the `Searchable` interface, especially hero records.
+- Expected: Objects whose ID, name, or enum type matches the keyword are detected through the common `matches(String keyword)` contract.
+- Actual: Mage-type heroes such as Diaochan, Angela, and Mai Shiranui were correctly matched through the shared `Searchable` behavior.
 - Result: Pass
+- Bug Found: None
 
 ## TC03: Data Persistence Verification
-- Function: File I/O [cite: 426]
-- Input: Modify player level and exit program
-- Expected: Data automatically serialized back to players.txt [cite: 59]
-- Actual: Text files successfully updated on disk.
+- Function: Data Persistence Verification
+- Input: Modify player data, log out or exit the program normally, and inspect `data/players.txt`.
+- Expected: The updated in-memory player data is serialized back to the text file using the configured delimiter format.
+- Actual: The modified player information was saved to `data/players.txt`, and the updated value was available after restarting the program.
 - Result: Pass
+- Bug Found: None
+
+## TC04: Player Detailed Lookup by ID
+- Function: Player Detailed Lookup by ID
+- Input: Login as Admin and choose `Player lookup`, then enter player ID `P001`.
+- Expected: The system displays the player's ID, name, team, level, win rate, owned heroes, and each hero's equipped items.
+- Actual: The system displayed Nova's profile, Dragon Guard team membership, level, win rate, owned heroes, and equipment details.
+- Result: Pass
+- Bug Found: None
+
+## TC05: Team Operational Statistics
+- Function: Team Operational Statistics
+- Input: Choose `Team overview` and enter team ID `T001`.
+- Expected: The system displays the team name, all members, average level, total matches, win rate, and top player.
+- Actual: The system displayed Dragon Guard's overview with members, average level, total match count, win rate, and top player information.
+- Result: Pass
+- Bug Found: None
+
+## TC06: Equipment Leaderboard Sorting
+- Function: Equipment Leaderboard Sorting
+- Input: Choose `Equipment statistics` and request the top `5` equipment records.
+- Expected: Equipment is sorted in descending order by the custom ranking formula based on power score, rating, and usage count.
+- Actual: The system printed the ranking formula and listed equipment in descending order by calculated ranking score.
+- Result: Pass
+- Bug Found: None
+
+## TC07: Admin Privilege Data Insertion
+- Function: Admin Privilege Data Insertion
+- Input: Login as Admin, choose `Data management`, choose `Add hero`, and enter a new unique hero ID, name, type, attack, defense, health, difficulty, magic power, and speed.
+- Expected: The Admin role can insert a new hero, the system validates enum and numeric fields, and the hero becomes searchable after insertion.
+- Actual: The new hero was added successfully through the Admin menu and could be found through the hero lookup workflow.
+- Result: Pass
+- Bug Found: None
+
+## TC08: Turn-Based Combat Simulation
+- Function: Turn-Based Combat Simulation
+- Input: Choose `Launch Hero Combat Simulator`, select `H001` with equipment `E001`, then select `H009` with equipment `E009`.
+- Expected: The system creates a `CombatSimulator`, calls `simulate(firstHero, firstItems, secondHero, secondItems)`, and prints a formatted `BattleReport` containing round logs and the final winner.
+- Actual: The system launched the simulator, accepted both hero and equipment selections, and printed a complete combat duel report with round-by-round battle events and a winner.
+- Result: Pass
+- Bug Found: None
+
+## TC09: Robustness against Invalid Console Inputs
+- Function: Robustness against Invalid Console Inputs
+- Input: In an Admin data-management workflow, enter an invalid enum value such as `INVALID_TYPE` for hero type, or enter a non-numeric value when a number is required.
+- Expected: The system catches invalid numeric input or `IllegalArgumentException`, prints a clear failure message, and returns to the menu without crashing.
+- Actual: Invalid numeric input was rejected by `InputHelper`, invalid enum input was caught by the menu operation handler, and the program continued running.
+- Result: Pass
+- Bug Found: None
+
+## TC10: Border Risk on Empty Data Recovery
+- Function: Border Risk on Empty Data Recovery
+- Input: Empty or corrupt one or more persistence files under `data/`, then restart the program.
+- Expected: The loading layer detects incomplete required data and restores the default initialized dataset instead of allowing the system to start with unusable empty collections.
+- Actual: `FileStorageService` detected incomplete persistent data, restored the default dataset, wrote the repaired data back to `data/`, and allowed login and menu workflows to continue.
+- Result: Pass
+- Bug Found: None
