@@ -13,6 +13,7 @@ import service.AuthenticationService;
 import service.CombatSimulator;
 import service.GameDataManager;
 import service.RankingService;
+import service.RecommendationEngine;
 import util.InputHelper;
 
 import java.time.LocalDate;
@@ -25,6 +26,7 @@ public class Main {
     private final AuthenticationService authenticationService;
     private final RankingService rankingService;
     private final CombatSimulator combatSimulator;
+    private final RecommendationEngine recommendationEngine;
     private final InputHelper input;
 
     public Main() {
@@ -32,6 +34,7 @@ public class Main {
         this.authenticationService = new AuthenticationService(dataManager);
         this.rankingService = new RankingService(dataManager);
         this.combatSimulator = new CombatSimulator();
+        this.recommendationEngine = new RecommendationEngine();
         this.input = new InputHelper();
     }
 
@@ -100,7 +103,7 @@ public class Main {
             System.out.println();
             System.out.println("Admin Menu - " + admin.getName());
             printCommonOptions();
-            System.out.println("8. Data management");
+            System.out.println("9. Data management");
             System.out.println("0. Logout");
 
             int choice = input.readInt("Choose: ");
@@ -127,6 +130,9 @@ public class Main {
                     launchHeroCombatSimulator();
                     break;
                 case 8:
+                    showEquipmentRecommendations();
+                    break;
+                case 9:
                     showDataManagementMenu();
                     break;
                 case 0:
@@ -153,6 +159,7 @@ public class Main {
             System.out.println("6. Equipment statistics");
             System.out.println("7. Leaderboard");
             System.out.println("8. Launch Hero Combat Simulator");
+            System.out.println("9. Intelligent Equipment Recommendation");
             System.out.println("0. Logout");
 
             int choice = input.readInt("Choose: ");
@@ -181,6 +188,9 @@ public class Main {
                 case 8:
                     launchHeroCombatSimulator();
                     break;
+                case 9:
+                    showEquipmentRecommendations();
+                    break;
                 case 0:
                     dataManager.saveAllData();
                     System.out.println("Player logged out.");
@@ -200,6 +210,7 @@ public class Main {
         System.out.println("5. Match history");
         System.out.println("6. Leaderboard");
         System.out.println("7. Launch Hero Combat Simulator");
+        System.out.println("8. Intelligent Equipment Recommendation");
     }
 
     private void showPlayerLookup() {
@@ -252,6 +263,7 @@ public class Main {
         for (Player player : dataManager.findPlayersOwningHero(hero)) {
             System.out.println("- " + player.getName() + " (" + player.getTeamName() + ")");
         }
+        printRecommendedEquipment(hero);
         System.out.println("Hero pick count in match records: " + dataManager.countHeroPicks(hero));
     }
 
@@ -260,6 +272,57 @@ public class Main {
         System.out.println("Formula: power score + rating * 10 + usage count * 1.5");
         int rank = 1;
         for (Equipment item : rankingService.topEquipmentByScore(limit)) {
+            System.out.println(rank + ". " + item.getStatisticsSummary());
+            rank++;
+        }
+    }
+
+    private void showEquipmentRecommendations() {
+        if (dataManager.getHeroes().isEmpty()) {
+            System.out.println("No heroes are available for recommendation.");
+            return;
+        }
+        if (dataManager.getEquipment().isEmpty()) {
+            System.out.println("No equipment is available for recommendation.");
+            return;
+        }
+
+        System.out.println();
+        System.out.println("Intelligent Equipment Recommendation");
+        Hero hero = selectHeroForRecommendation();
+        if (hero == null) {
+            System.out.println("Equipment recommendation cancelled.");
+            return;
+        }
+        printRecommendedEquipment(hero);
+    }
+
+    private Hero selectHeroForRecommendation() {
+        while (true) {
+            printHeroSelectionList();
+            String keyword = input.readText("Hero ID or name, or 0 to cancel: ");
+            if ("0".equals(keyword)) {
+                return null;
+            }
+            Hero hero = dataManager.findHeroByIdOrName(keyword);
+            if (hero != null) {
+                System.out.println("Selected hero: " + hero.getDetailSummary());
+                return hero;
+            }
+            System.out.println("Hero not found. Please try again.");
+        }
+    }
+
+    private void printRecommendedEquipment(Hero hero) {
+        List<Equipment> recommendations = recommendationEngine.recommendEquipment(hero, dataManager.getEquipment());
+        System.out.println("Recommended equipment:");
+        System.out.println("Formula: type-based attribute match score + rating * 5 + usage count * 0.5");
+        if (recommendations.isEmpty()) {
+            System.out.println("- No compatible equipment is available for this hero.");
+            return;
+        }
+        int rank = 1;
+        for (Equipment item : recommendations) {
             System.out.println(rank + ". " + item.getStatisticsSummary());
             rank++;
         }
