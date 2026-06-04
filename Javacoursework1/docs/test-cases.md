@@ -79,3 +79,11 @@
 - Actual: `FileStorageService` detected incomplete persistent data, restored the default dataset, wrote the repaired data back to `data/`, and allowed login and menu workflows to continue.
 - Result: Pass
 - Bug Found: None
+
+## TC11: Intelligent Equipment Recommendation Routing Verification
+- Function: Intelligent Equipment Recommendation Routing Verification
+- Input: Login as Admin or Player and attempt to select an equipment recommendation feature from the Main console menu.
+- Expected: The console menu should display an intelligent equipment recommendation workflow, allow the user to select a hero, call the existing `RecommendationEngine` service, and print the top recommended equipment items.
+- Actual: The recommendation menu option is completely missing from `Main.java`, so the user cannot access the implemented recommendation feature through either the Admin or Player console workflow.
+- Result: Fail
+- Bug Found: RecommendationEngine service layer is fully implemented but unlinked in the Main console menu presentation layer.
