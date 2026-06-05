@@ -1,116 +1,281 @@
-# Simple Design Document for Honor of Kings IMS (First Draft)
+# Design Document for Honor of Kings IMS
 
-## 1. Design Idea and Structure
+## 1. Design Purpose
 
-This coursework project is mainly a console-based management system for Honor of Kings. To avoid putting all code into `Main.java` and turning it into one huge messy class, I divided the project into four simple parts:
+This project is a console-based Information Management System for Honor of Kings. The system manages admins, players, teams, heroes, equipment, match records, leaderboards, file persistence, combat simulation, and intelligent equipment recommendation.
 
-- `model`: basic data classes, used to store information about heroes, equipment, players, teams, and match records.
-- `service`: business logic classes, such as combat simulation, equipment recommendation, ranking, authentication, and file storage.
-- `util`: helper classes, such as `DataInitializer`, which creates the initial test data, and `InputHelper`, which handles console input.
-- `Main.java`: mainly responsible for printing menus, receiving keyboard input, and calling service classes.
+The main design idea is to keep the console menu separate from the main business logic. `Main.java` handles user interaction, while most real work is delegated to classes in the `model`, `service`, and `util` packages. This avoids putting every feature into one huge class and makes the system easier to explain.
 
-This structure is not very complicated, but it makes the project easier to read and explain.
+## 2. Overall Folder Structure
 
----
+```text
+Javacoursework1/
+  data/
+    admins.txt
+    players.txt
+    heroes.txt
+    equipment.txt
+    teams.txt
+    matches.txt
+  docs/
+    plan.md
+    design.md
+    test-cases.md
+  src/
+    Main.java
+    model/
+    service/
+    util/
+```
 
-## 2. Code Package Structure
+The `data` folder stores persistent text files. The `docs` folder stores coursework documentation. The `src` folder stores all Java source code.
+
+## 3. Source Code Package Structure
 
 ```text
 src/
   Main.java
   model/
-    Person.java          // parent class for system users
-    Admin.java           // administrator user
-    Player.java          // normal player user
-    Hero.java            // hero class
-    Equipment.java       // equipment class
-    Team.java            // team class
-    MatchRecord.java     // match record class
-    BattleReport.java    // combat result report
-    Searchable.java      // search interface
-    Reportable.java      // report output interface
-    HeroType.java        // hero type enum
-    MatchResult.java     // match result enum
-    Role.java            // user role enum
-    EquipmentType.java   // equipment type enum
+    Person.java
+    Admin.java
+    Player.java
+    Hero.java
+    Equipment.java
+    Team.java
+    MatchRecord.java
+    BattleReport.java
+    Searchable.java
+    Reportable.java
+    Role.java
+    HeroType.java
+    EquipmentType.java
+    MatchResult.java
   service/
-    AuthenticationService.java // login validation
-    GameDataManager.java       // central data add/search/edit/delete manager
-    FileStorageService.java    // read and write TXT files
-    RankingService.java        // leaderboard sorting
-    CombatSimulator.java       // extra feature: combat simulation
-    RecommendationEngine.java  // extra feature: equipment recommendation
+    AuthenticationService.java
+    GameDataManager.java
+    FileStorageService.java
+    RankingService.java
+    CombatSimulator.java
+    RecommendationEngine.java
   util/
-    DataInitializer.java       // initial data
-    InputHelper.java           // helper class to reduce console input errors
+    DataInitializer.java
+    InputHelper.java
 ```
 
----
+Each package has a clear responsibility:
 
-## 3. Core Object-Oriented Design
+- `model` contains the domain objects and shared types.
+- `service` contains business logic and data processing.
+- `util` contains helper classes that support the program.
+- `Main.java` is the console presentation layer.
 
-### User Inheritance: Person, Admin, and Player
+## 4. Model Layer Design
 
-I created an abstract class called `Person`. It stores the fields that all system users have, such as ID, name, password, and role.
+### 4.1 User Classes
 
-Then `Admin` and `Player` both extend `Person`. An admin has full data-management permission, while a player can mainly view information and edit limited personal data. During login, the system can use a `Person` reference to store the successfully logged-in user, and then route the user to the correct menu. This shows inheritance and polymorphism.
+`Person` is the abstract parent class of system users. It stores common user fields such as ID, name, password, and role.
 
-### Relationship Design
+`Admin` extends `Person`. It represents an administrator account and has full data-management permissions.
 
-- `Hero` and `Equipment`: this is an association relationship. A hero can use several equipment items, and equipment also stores attributes such as usage count and rating.
-- `Team` and `Player`: a team contains a `List<Player>`. Players can still exist separately even if the team changes, so this is closer to aggregation.
-- `MatchRecord`: it uses a `Map<Player, Hero>` to store which player picked which hero in a match. This makes it easier to connect players, heroes, and match data.
+`Player` extends `Person`. It represents a normal player account. A player has a level, wins, losses, a team reference, and a list of owned heroes.
 
----
+This inheritance structure is useful during login. The system can first treat the logged-in user as a `Person`, and then decide whether to open the Admin menu or Player menu.
 
-## 4. Interfaces and Enums
+### 4.2 Game Data Classes
 
-- `Searchable` interface: it has one method, `boolean matches(String keyword)`. Classes such as heroes, players, teams, and match records can implement this interface. When writing search logic, the system can call this method without caring too much about the exact object type.
+`Hero` stores hero information, including ID, name, type, attack, defense, health, difficulty, magic power, speed, compatible equipment, and equipped items.
 
-- `Reportable` interface: it has one method, `String generateReport()`. It is used by classes that need to produce formatted report text, such as `BattleReport`.
+`Equipment` stores equipment information, including ID, name, equipment type, attack bonus, magic bonus, defense bonus, health bonus, speed bonus, critical rate, dodge rate, price, usage count, and rating.
 
-- Strongly typed enums: I used enums for hero positions, match results, user roles, and equipment types. For example, hero types include mage, tank, assassin, warrior, archer, and support. Match results use `WIN` and `LOSS`. This is safer than using plain strings because it avoids spelling mistakes in the code.
+`Team` contains a list of players. This is an aggregation relationship because players can still exist as separate objects.
 
----
+`MatchRecord` stores one match result. It includes the match date, two teams, result, and a `Map<Player, Hero>` to record each player's hero pick.
 
-## 5. Core Functions and Extra Algorithms
+`BattleReport` stores the result of a combat simulation. It contains fighter names, winner name, total rounds, and detailed combat logs.
 
-### File Storage
+## 5. Interfaces and Enums
 
-All data is stored in several `.txt` files under the `data/` folder. The main delimiter is `|`. When the program starts, it reads the text files and rebuilds object relationships in memory, such as which player belongs to which team and which equipment is connected to each hero.
-
-When the user exits the program or changes data, the latest data is written back to the text files automatically. This satisfies the file I/O requirement and also makes the system more realistic.
-
-### CombatSimulator (Extra Feature)
-
-I added a turn-based combat simulator. Two heroes can fight with selected equipment. The hero with higher speed attacks first. Damage has a random variation between 0.85 and 1.15. The calculation also includes critical hit rate and dodge rate.
-
-The battle stops when one hero loses all HP or when the round count reaches 20. Each round's combat log is stored and finally printed through a `BattleReport`.
-
-### RecommendationEngine (Extra Feature)
-
-The recommendation engine recommends equipment based on the hero type. For example, if the hero is a mage, the magic bonus of equipment has a higher weight. If the hero is a tank or support, health and defense bonuses are more important.
-
-The main formula is:
+The system uses two simple interfaces:
 
 ```text
-Recommendation Score = Attribute Match Score + Equipment Rating * 5 + Usage Count * 0.5
+Searchable
+  boolean matches(String keyword)
+
+Reportable
+  String generateReport()
 ```
 
-After calculating the score, the system sorts compatible equipment in descending order and recommends the top 3 items.
+`Searchable` is used by model objects that can be searched by keyword. `Reportable` is used by classes that can generate formatted report text, such as `BattleReport`.
 
----
+The system also uses enums instead of plain strings:
 
-## 6. Defensive Programming and Error Handling
+- `Role`: `ADMIN`, `PLAYER`
+- `HeroType`: `MAGE`, `TANK`, `ASSASSIN`, `WARRIOR`, `ARCHER`, `SUPPORT`
+- `EquipmentType`: `ATTACK`, `DEFENSE`, `MAGIC`, `MOVEMENT`, `JUNGLE`
+- `MatchResult`: `WIN`, `LOSS`
 
-When users type input in the console, mistakes can happen easily. For example, a user may type letters when the system asks for a number, or type an invalid enum value. To avoid crashing, I used input checking and `try-catch` blocks in the menu flow.
+Using enums makes the code safer because the program does not depend on manually typed string values.
 
-For numeric input, `InputHelper` keeps asking until the user enters a valid number. For enum conversion errors, the system catches `IllegalArgumentException` and prints a warning message instead of exiting suddenly.
+## 6. Service Layer Design
 
-For file loading, `FileStorageService` also has defensive logic. If the `.txt` files are missing, empty, or incomplete, it can call `DataInitializer` to generate a default dataset and write it back into the `data/` folder. This prevents null pointer errors and makes the system easier to recover.
+### 6.1 AuthenticationService
 
----
+`AuthenticationService` checks the user ID and password. If the login is successful, it returns a `Person` object. `Main.java` then checks whether the user is an `Admin` or a `Player`.
 
-## 7. Short Summary
+### 6.2 GameDataManager
 
-Overall, this design uses basic but clear Java OOP ideas. It includes inheritance, aggregation, association, interfaces, enums, collections, file I/O, exception handling, and several service classes. The system is still simple, but the structure is separated enough to show the main design decisions and support extra features like combat simulation and equipment recommendation.
+`GameDataManager` is the central data manager. It keeps the main lists of admins, players, teams, heroes, equipment, and match records. It provides methods for searching, adding, deleting, editing, and retrieving data.
+
+It also calls `FileStorageService` to save changes, so most menu operations can update memory and file data together.
+
+### 6.3 FileStorageService
+
+`FileStorageService` is responsible for reading and writing the text files in the `data` folder:
+
+```text
+data/admins.txt
+data/players.txt
+data/heroes.txt
+data/equipment.txt
+data/teams.txt
+data/matches.txt
+```
+
+The file format uses `|` as the main delimiter. Some fields store ID lists, such as hero IDs owned by a player or player IDs in a team. When loading data, this service rebuilds object references in memory.
+
+If files are missing, empty, or incomplete, the service restores default data using `DataInitializer`. This prevents the program from starting with broken data.
+
+### 6.4 RankingService
+
+`RankingService` is used for leaderboard functions. It sorts players by win rate, level, or total matches. It also sorts equipment by a custom score based on power, rating, and usage count.
+
+### 6.5 CombatSimulator
+
+`CombatSimulator` is an extra feature. It simulates a turn-based fight between two heroes. The algorithm uses hero attributes, equipment bonuses, speed, random damage variation, critical hits, dodge rate, and a 20-round limit.
+
+The result is returned as a `BattleReport`, which can print the full combat log.
+
+### 6.6 RecommendationEngine
+
+`RecommendationEngine` is another extra feature. It recommends compatible equipment for a selected hero. The scoring formula considers hero type, equipment attributes, rating, and usage count.
+
+For example, mage heroes receive higher value from magic equipment, while tank and support heroes receive higher value from health and defense equipment. The system returns the top 3 compatible equipment items.
+
+## 7. Utility Layer Design
+
+`DataInitializer` creates the default dataset. It sets up admins, players, teams, heroes, equipment, and match records. It also connects players to teams, players to owned heroes, heroes to compatible equipment, and matches to hero picks.
+
+`InputHelper` handles console input. It reduces crashes caused by invalid numeric input by repeatedly asking the user until a valid number is entered.
+
+## 8. Console Menu Design
+
+`Main.java` is the program entry point. It first shows a login screen. A user must log in before using the system.
+
+After login, the system separates the workflow by role:
+
+```text
+Admin Menu
+  Player lookup
+  Team overview
+  Hero details
+  Equipment statistics
+  Match history
+  Leaderboard
+  Launch Hero Combat Simulator
+  Intelligent Equipment Recommendation
+  Data management
+
+Player Menu
+  View my profile
+  Edit my basic information
+  View my match history
+  Team overview
+  Hero details
+  Equipment statistics
+  Leaderboard
+  Launch Hero Combat Simulator
+  Intelligent Equipment Recommendation
+```
+
+The Admin menu includes full data management. The Player menu allows viewing public information and editing only the player's own basic information.
+
+## 9. Data Flow
+
+The basic data flow is:
+
+```text
+Program starts
+  -> GameDataManager loads data
+  -> FileStorageService reads data/*.txt
+  -> objects are rebuilt in memory
+  -> Main shows login menu
+  -> user chooses a function
+  -> Main calls service classes
+  -> data changes are saved through FileStorageService
+```
+
+For example, when an admin edits a match record:
+
+```text
+Main.java
+  -> GameDataManager finds the MatchRecord
+  -> MatchRecord fields are updated
+  -> GameDataManager.saveAllData()
+  -> FileStorageService writes data/matches.txt
+```
+
+## 10. Object Relationships
+
+The main object relationships are:
+
+```text
+Person
+  -> Admin
+  -> Player
+
+Team
+  -> List<Player>
+
+Player
+  -> Team
+  -> List<Hero>
+
+Hero
+  -> List<Equipment> compatibleEquipment
+  -> List<Equipment> equippedItems
+
+MatchRecord
+  -> Team teamA
+  -> Team teamB
+  -> Map<Player, Hero> heroPicks
+```
+
+These relationships show inheritance, association, aggregation, and collection usage.
+
+## 11. Error Handling Design
+
+The system uses defensive programming in several places:
+
+- `InputHelper` catches invalid number input.
+- Menu operations catch `IllegalArgumentException`.
+- Enum conversion errors are caught in sensitive workflows such as match editing.
+- `FileStorageService` catches file I/O errors.
+- Empty or incomplete data files are detected and repaired through default initialization.
+
+This means most invalid console inputs or broken data files should not crash the whole program.
+
+## 12. Extra Credit Features
+
+The project currently includes three strong extra features:
+
+- Data persistence with text files.
+- Turn-based combat simulation with detailed battle reports.
+- Intelligent equipment recommendation based on hero type and equipment attributes.
+
+These features are connected to the console menu, so they can be demonstrated directly during marking.
+
+## 13. Design Summary
+
+The project uses a clear but still simple Java design. The model layer stores data, the service layer handles logic, the util layer supports setup and input, and `Main.java` controls console interaction. The system demonstrates inheritance, interfaces, enums, collections, file I/O, exception handling, aggregation, association, and polymorphism.
+
+The design is not overly complex, but it is organized enough to support all required coursework functions and several extra-credit features.
