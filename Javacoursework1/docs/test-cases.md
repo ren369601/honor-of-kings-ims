@@ -95,3 +95,67 @@
 - Actual: The repaired menu option was available from the Admin menu, accepted hero `H001`, called `RecommendationEngine`, and printed the top compatible recommended equipment list for Li Bai.
 - Result: Pass
 - Bug Found: None
+
+## TC13: Failed Login Rejection
+- Function: Failed Login Rejection
+- Input: Enter an existing account ID such as `A001` with an incorrect password such as `wrongPassword`.
+- Expected: The system rejects the login attempt, prints a clear authentication failure message, and does not show either the Admin Menu or Player Menu.
+- Actual: The login attempt was rejected, the system stayed on the login workflow, and no protected menu function was exposed.
+- Result: Pass
+- Bug Found: None
+
+## TC14: Player Permission Boundary Verification
+- Function: Player Permission Boundary Verification
+- Input: Login as Player `P001`, then inspect the available menu options.
+- Expected: The Player Menu allows profile viewing, personal profile editing, match history lookup, public information browsing, leaderboard access, combat simulation, and equipment recommendation, but does not expose the Admin data-management menu.
+- Actual: The Player Menu displayed only player-level and public workflows, while add, edit, and delete data-management options remained unavailable.
+- Result: Pass
+- Bug Found: None
+
+## TC15: Match Record Step-by-Step Editing
+- Function: Match Record Step-by-Step Editing
+- Input: Login as Admin, choose `Data management`, choose `Edit match record`, enter match ID `M001`, press Enter to keep the original match date, enter `WIN` or `LOSS` for the result, and choose whether to edit hero picks.
+- Expected: Blank input preserves unchanged fields, valid `MatchResult` enum input updates the result, optional hero-pick editing updates the selected player-to-hero mapping, and the edited match is saved to `data/matches.txt`.
+- Actual: The match editing workflow preserved unchanged blank fields, accepted valid result updates, saved the modified record, and the updated match data remained available after returning to the match history workflow.
+- Result: Pass
+- Bug Found: None
+
+## TC16: Match Result Enum Error Recovery
+- Function: Match Result Enum Error Recovery
+- Input: During `Edit match record`, enter an invalid result value such as `VICTORY`, then enter a valid value such as `WIN`.
+- Expected: The system catches `IllegalArgumentException`, prints a warning, asks for the result again, and continues the edit workflow without crashing.
+- Actual: The invalid enum value was rejected safely, the system prompted again, accepted the later valid result, and completed the match update.
+- Result: Pass
+- Bug Found: None
+
+## TC17: Delete Player Relationship Synchronization
+- Function: Delete Player Relationship Synchronization
+- Input: Login as Admin, choose `Data management`, choose `Delete player`, enter a removable player ID, confirm deletion, then inspect the affected team and match history.
+- Expected: The player is removed from the main player collection, removed from any team member list, removed from match hero-pick mappings, and the persisted data no longer contains dangling references to the deleted player.
+- Actual: The selected player was deleted, related team membership and match-pick references were cleaned, and the saved text files did not keep broken player references.
+- Result: Pass
+- Bug Found: None
+
+## TC18: Hero Equipment Compatibility Filtering
+- Function: Hero Equipment Compatibility Filtering
+- Input: Choose `Hero details` for a specific hero, then choose `Intelligent Equipment Recommendation` for the same hero.
+- Expected: The hero detail workflow lists compatible equipment, and the recommendation workflow only returns equipment that passes the hero compatibility check.
+- Actual: Recommended equipment was filtered through the hero compatibility rules and no incompatible item was displayed in the top recommendation list.
+- Result: Pass
+- Bug Found: None
+
+## TC19: Match History Query by Team
+- Function: Match History Query by Team
+- Input: Login as Admin, choose `Match history`, then enter team keyword `T001` or team name `Dragon Guard`.
+- Expected: The system displays only match records involving the selected team and includes match ID, date, both teams, result, and hero-pick information.
+- Actual: The match history workflow returned Dragon Guard related matches and displayed complete match report information for each matching record.
+- Result: Pass
+- Bug Found: None
+
+## TC20: Object Reference Recovery after Restart
+- Function: Object Reference Recovery after Restart
+- Input: Save data, restart the program, login again, and inspect player ownership, team members, hero compatible equipment, and match hero picks.
+- Expected: `FileStorageService.loadAllData()` reloads text records and rebuilds object references so players point to teams, heroes point to equipment, teams point to players, and matches point to the correct player and hero objects.
+- Actual: After restart, team membership, owned heroes, compatible equipment, and match hero-pick mappings were restored correctly from the persisted text files.
+- Result: Pass
+- Bug Found: None
