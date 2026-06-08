@@ -159,3 +159,11 @@
 - Actual: After restart, team membership, owned heroes, compatible equipment, and match hero-pick mappings were restored correctly from the persisted text files.
 - Result: Pass
 - Bug Found: None
+
+## TC21: Console and GUI Entry Point Regression Verification
+- Function: Console and GUI Entry Point Regression Verification
+- Input: Compile all source files with `javac -encoding UTF-8 -d out src\Main.java src\GuiMain.java src\model\*.java src\service\*.java src\util\*.java`, run `java -cp out Main` and enter `0`, then start `java -cp out GuiMain`.
+- Expected: The project compiles successfully, the console entry point starts and exits normally from the login screen, and the Swing GUI entry point starts without an early runtime failure.
+- Actual: Compilation completed without errors, `Main` displayed the login menu and exited normally after receiving `0`, and `GuiMain` stayed running after startup until the test process was manually closed.
+- Result: Pass
+- Bug Found: None
