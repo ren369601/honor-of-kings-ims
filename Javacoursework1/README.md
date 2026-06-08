@@ -1,6 +1,6 @@
 # Honor of Kings Information Management System (IMS)
 
-This is a Java console-based coursework project for managing Honor of Kings players, heroes, equipment, teams, match records, rankings, data persistence, login permissions, combat simulation, and intelligent equipment recommendation.
+This is a Java coursework project for managing Honor of Kings players, heroes, equipment, teams, match records, rankings, data persistence, login permissions, combat simulation, intelligent equipment recommendation, and a Swing GUI extension.
 
 ## 1. Project Structure
 
@@ -20,6 +20,7 @@ Javacoursework1/
     test-cases.md
   src/
     Main.java
+    GuiMain.java
     model/
       Admin.java
       BattleReport.java
@@ -88,20 +89,20 @@ The compiled `.class` files should be placed into the `out/` folder.
 On Windows PowerShell:
 
 ```powershell
-javac -encoding UTF-8 -d out src\Main.java src\model\*.java src\service\*.java src\util\*.java
+javac -encoding UTF-8 -d out src\Main.java src\GuiMain.java src\model\*.java src\service\*.java src\util\*.java
 ```
 
 On macOS, Linux, or Git Bash:
 
 ```bash
-javac -encoding UTF-8 -d out src/Main.java src/model/*.java src/service/*.java src/util/*.java
+javac -encoding UTF-8 -d out src/Main.java src/GuiMain.java src/model/*.java src/service/*.java src/util/*.java
 ```
 
 If the command finishes without printing errors, compilation is successful.
 
 ## 5. Run the Program
 
-After successful compilation, run:
+After successful compilation, run the console version:
 
 ```powershell
 java -cp out Main
@@ -113,7 +114,21 @@ For macOS, Linux, or Git Bash, the same command can be used:
 java -cp out Main
 ```
 
-The program will first display a login screen. Users must log in before entering any menu.
+The console program will first display a login screen. Users must log in before entering any menu.
+
+To run the Swing GUI extension, use:
+
+```powershell
+java -cp out GuiMain
+```
+
+For macOS, Linux, or Git Bash:
+
+```bash
+java -cp out GuiMain
+```
+
+The GUI version opens a login window and provides tabbed pages for players, teams, heroes, equipment, matches, leaderboards, recommendation, and combat simulation.
 
 ## 6. Default Login Accounts
 
@@ -168,6 +183,15 @@ Player users can:
 - View teams, heroes, equipment, and leaderboards
 - Launch the hero combat simulator
 - Use intelligent equipment recommendation
+
+GUI users can:
+
+- Log in through a Swing login window
+- Browse players, teams, heroes, equipment, matches, and leaderboards through tabs
+- Search key records through dialog input
+- Use intelligent equipment recommendation
+- Launch the combat simulator from the GUI
+- Add players from the GUI when logged in as Admin
 
 ## 8. Data Persistence
 
@@ -229,13 +253,19 @@ javac -version
 Make sure the program has been compiled into the `out/` folder:
 
 ```powershell
-javac -encoding UTF-8 -d out src\Main.java src\model\*.java src\service\*.java src\util\*.java
+javac -encoding UTF-8 -d out src\Main.java src\GuiMain.java src\model\*.java src\service\*.java src\util\*.java
 ```
 
 Then run:
 
 ```powershell
 java -cp out Main
+```
+
+For the GUI version, run:
+
+```powershell
+java -cp out GuiMain
 ```
 
 ### Problem: Data is not loaded correctly
@@ -272,6 +302,6 @@ After running the program, use this checklist to confirm that the system works:
 - View equipment statistics.
 - Launch the combat simulator with two heroes.
 - Use intelligent equipment recommendation for `H001`.
+- Launch the GUI with `java -cp out GuiMain`.
 - Add or edit one data record.
 - Exit normally and confirm that the related file under `data/` is updated.
-

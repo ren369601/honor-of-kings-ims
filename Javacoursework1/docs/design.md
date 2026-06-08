@@ -2,9 +2,9 @@
 
 ## 1. Design Purpose
 
-This project is a console-based Information Management System for Honor of Kings. The system manages admins, players, teams, heroes, equipment, match records, leaderboards, file persistence, combat simulation, and intelligent equipment recommendation.
+This project is an Information Management System for Honor of Kings. The main version is console-based, and an additional Java Swing GUI entry point is provided as an extension. The system manages admins, players, teams, heroes, equipment, match records, leaderboards, file persistence, combat simulation, and intelligent equipment recommendation.
 
-The main design idea is to keep the console menu separate from the main business logic. `Main.java` handles user interaction, while most real work is delegated to classes in the `model`, `service`, and `util` packages. This avoids putting every feature into one huge class and makes the system easier to explain.
+The main design idea is to keep the presentation layer separate from the main business logic. `Main.java` handles console interaction, `GuiMain.java` handles Swing GUI interaction, while most real work is delegated to classes in the `model`, `service`, and `util` packages. This avoids putting every feature into one huge class and makes the system easier to explain.
 
 ## 2. Overall Folder Structure
 
@@ -23,6 +23,7 @@ Javacoursework1/
     test-cases.md
   src/
     Main.java
+    GuiMain.java
     model/
     service/
     util/
@@ -35,6 +36,7 @@ The `data` folder stores persistent text files. The `docs` folder stores coursew
 ```text
 src/
   Main.java
+  GuiMain.java
   model/
     Person.java
     Admin.java
@@ -68,6 +70,7 @@ Each package has a clear responsibility:
 - `service` contains business logic and data processing.
 - `util` contains helper classes that support the program.
 - `Main.java` is the console presentation layer.
+- `GuiMain.java` is the Swing GUI presentation layer.
 
 ## 4. Model Layer Design
 
@@ -199,7 +202,34 @@ Player Menu
 
 The Admin menu includes full data management. The Player menu allows viewing public information and editing only the player's own basic information.
 
-## 9. Data Flow
+## 9. GUI Extension Design
+
+`GuiMain.java` is an independent Java Swing entry point for the same IMS. It does not replace the console version. Instead, it gives the project an additional graphical interface for the extra GUI requirement.
+
+The GUI uses the same backend services as the console program:
+
+```text
+GuiMain.java
+  -> AuthenticationService
+  -> GameDataManager
+  -> RankingService
+  -> RecommendationEngine
+  -> CombatSimulator
+```
+
+This means the GUI and console versions share the same model classes, business rules, and persistent data files. For example, both entry points load data through `GameDataManager`, and both save updates through `FileStorageService`.
+
+The GUI provides:
+
+- A Swing login window.
+- Tabbed pages for players, teams, heroes, equipment, matches, leaderboards, recommendation, and combat simulation.
+- Dialog-based search input.
+- Admin-only player insertion from the GUI.
+- Equipment recommendation and combat simulation through graphical controls.
+
+This design keeps the GUI as a presentation-layer extension. The core business logic remains inside the service layer, so the project avoids duplicating algorithms between the console and GUI versions.
+
+## 10. Data Flow
 
 The basic data flow is:
 
@@ -224,7 +254,19 @@ Main.java
   -> FileStorageService writes data/matches.txt
 ```
 
-## 10. Object Relationships
+For the GUI version, the flow is very similar:
+
+```text
+GuiMain starts
+  -> GameDataManager loads data
+  -> Swing login window is shown
+  -> user clicks a GUI button or tab
+  -> GuiMain calls service classes
+  -> result text is displayed in the output area
+  -> changes are saved through FileStorageService
+```
+
+## 11. Object Relationships
 
 The main object relationships are:
 
@@ -252,7 +294,7 @@ MatchRecord
 
 These relationships show inheritance, association, aggregation, and collection usage.
 
-## 11. Error Handling Design
+## 12. Error Handling Design
 
 The system uses defensive programming in several places:
 
@@ -261,21 +303,23 @@ The system uses defensive programming in several places:
 - Enum conversion errors are caught in sensitive workflows such as match editing.
 - `FileStorageService` catches file I/O errors.
 - Empty or incomplete data files are detected and repaired through default initialization.
+- GUI dialog operations catch invalid input and show warning dialogs instead of closing the program unexpectedly.
 
 This means most invalid console inputs or broken data files should not crash the whole program.
 
-## 12. Extra Credit Features
+## 13. Extra Credit Features
 
-The project currently includes three strong extra features:
+The project currently includes several strong extra features:
 
 - Data persistence with text files.
 - Turn-based combat simulation with detailed battle reports.
 - Intelligent equipment recommendation based on hero type and equipment attributes.
+- Java Swing GUI extension through `GuiMain.java`.
 
-These features are connected to the console menu, so they can be demonstrated directly during marking.
+These features are connected to the console menu or GUI entry point, so they can be demonstrated directly during marking.
 
-## 13. Design Summary
+## 14. Design Summary
 
-The project uses a clear but still simple Java design. The model layer stores data, the service layer handles logic, the util layer supports setup and input, and `Main.java` controls console interaction. The system demonstrates inheritance, interfaces, enums, collections, file I/O, exception handling, aggregation, association, and polymorphism.
+The project uses a clear but still simple Java design. The model layer stores data, the service layer handles logic, the util layer supports setup and input, `Main.java` controls console interaction, and `GuiMain.java` provides a Swing interface. The system demonstrates inheritance, interfaces, enums, collections, file I/O, exception handling, aggregation, association, and polymorphism.
 
 The design is not overly complex, but it is organized enough to support all required coursework functions and several extra-credit features.
