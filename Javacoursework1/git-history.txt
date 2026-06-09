@@ -1,0 +1,33 @@
+* 1906b58 (HEAD -> master) [Docs] polish reflection.md and agent-log.md to crystallize multi-agent workflows and academic evaluation
+* 5a93c90 [Docs] sync root README.md and design.md to formally document Swing MainGUI architecture and runtime layout
+* 140ea70 [Test] add TC21 to document manual runtime and initialization verification for the Swing MainGUI
+* 5d04426 [AI-Implementation] implement Swing-based MainGUI tabs to satisfy section 10.3 extra credit requirements
+* b3c9e0b [Docs] refine plan.md with 12 mandatory sections mapping AI strategy and full development timeline
+* b29cb3f [Docs] complement functional UML class diagram mapping core OOP class hierarchies and polymorphism interfaces
+* c975d73 [Test] scale test matrix to 20 granular cases covering security authentication, cascading deletions, and state recovery
+* 0ad0fc2 [Docs] rewrite this design docs by codex to let it be clearly
+* d20045d [Human] create initial simple design blueprint detailing package layout and oop associations
+* 723460d [Fix] verify RecommendationEngine console integration via TC12 and close presentation routing bug
+* 11955cf [AI-Implementation] integrate RecommendationEngine into Main console routing and resolve TC11 regression failure
+* 26c806a [Human] discover missing RecommendationEngine menu options during regression walk-through and log as TC11 failure
+* 0825a9d [AI-Implementation] develop RecommendationEngine featuring multi-criteria equipment matrix for adaptive hero builds
+* 52e5e71 [AI-Implementation] complete editMatch interface routing with explicit try-catch blocks protecting Enum conversion boundaries
+* 205a2f1 [Test] scale test suite to 10 comprehensive cases covering polymorphism search, persistence, and CombatSimulator
+* 00c5d95 [AI-Implementation] plug CombatSimulator into console menu interface and resolve hero constructor compatibility
+* 5e0e7ae [Human] enrich Hero fields and map getter aliases to seamlessly support CombatSimulator contract
+* 2e3d1f8 [AI-Implementation] integrate CombatSimulator duel engine and bind combat attribute synchronization to Main workflow
+* 051e303 [Human] expand Equipment fields and implement getter aliases to align with CombatSimulator contract
+* dedfa61 [Human] fix interface implementation in BattleReport and manually resolve override binding errors
+* a017483 [Fix] address historical data compatibility and document residual boundary risks
+* 7d60a7c [AI-Review] static code review on Enum mapping migration and Scanner input exception risks
+* 0bb4c2f [Test] design 10 core manual functional test cases covering interface polymorphism
+* 736c231 [AI-Architect] decouple nested structures and fully implement structural Searchable and Reportable interfaces with domain Enums
+* 2de4b0b [AI-Implementation] refactor Main menu to support role-based authentication and separate Admin/Player workflows
+* 5bb7996 [AI-Implementation] implement FileStorageService and integrate data persistence pipeline with automatic save/load
+* 2175f9c [AI-Implementation] implement service layer, input utility, and full interactive CLI Main menu with searching and sorting
+* 5d281cf [AI-Implementation] implement DataInitializer to prepopulate players, teams, heroes, and equipment
+* 7f81e51 [AI-Implementation] fully implement fields, constructors, and encapsulation for all model classes and enums
+* 8a196d3 [Human] initialize core model classes and package structure for domain entities
+* f45e481 [Human] create base class Person with basic encapsulation getters and setters
+* 79aa0f7 [AI-Architect] upgrade plan.md into full bilingual structure with expanded requirements and test cases
+* 8ecc2f6 [Human] create and complete initial plan.md for stage 1
