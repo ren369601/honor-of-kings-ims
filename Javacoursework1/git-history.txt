@@ -1,4 +1,6 @@
-* adda07f (HEAD -> master) [Docs] finalize all coursework deliverables and achieve full project completion status
+* ad74cd7 (HEAD -> master) [Refactor] decompose monolithic Main.java into decoupled ui package components enforcing Single Responsibility Principle
+* fb63332 [Fix] align documentation and complete match hero pick rate output
+* adda07f [Docs] finalize all coursework deliverables and achieve full project completion status
 * f2380f1 [Docs] export and seal final comprehensive git history log closing full software development lifecycle
 * 1906b58 [Docs] polish reflection.md and agent-log.md to crystallize multi-agent workflows and academic evaluation
 * 5a93c90 [Docs] sync root README.md and design.md to formally document Swing MainGUI architecture and runtime layout
