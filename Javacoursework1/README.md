@@ -146,17 +146,13 @@ Password: manager123
 Role: Admin
 ```
 
-Example player accounts are stored in `data/players.txt`. The default player password created by the initializer is:
-
-```text
-Password: player123
-```
+Example player accounts are stored in `data/players.txt`. Example player passwords follow the player ID pattern, such as P001 / p001, P002 / p002.
 
 For example, if `P001` exists in `data/players.txt`, login can be tested with:
 
 ```text
 ID: P001
-Password: player123
+Password: p001
 Role: Player
 ```
 

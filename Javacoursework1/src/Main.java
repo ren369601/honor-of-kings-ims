@@ -19,7 +19,9 @@ import util.InputHelper;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Main {
     private final GameDataManager dataManager;
@@ -372,6 +374,7 @@ public class Main {
                     match.getDate(), match.getOpponentNameForPlayer(player), result, heroName);
         }
         System.out.println("Win/Loss in listed matches: " + wins + "/" + losses);
+        printHeroPickRateForPlayer(matches, player);
     }
 
     private void printMatches(List<MatchRecord> matches, Team team) {
@@ -388,10 +391,68 @@ public class Main {
             } else if ("Loss".equals(result)) {
                 losses++;
             }
-            System.out.printf("%s | Opponent: %s | Result: %s | Picks: %d%n",
-                    match.getDate(), match.getOpponentNameForTeam(team), result, match.getHeroPicks().size());
+            System.out.printf("%s | Opponent: %s | Result: %s | Heroes picked: %s%n",
+                    match.getDate(), match.getOpponentNameForTeam(team), result, formatHeroPicksForTeam(match, team));
         }
         System.out.println("Win/Loss in listed matches: " + wins + "/" + losses);
+        printHeroPickRateForTeam(matches, team);
+    }
+
+    private void printHeroPickRateForPlayer(List<MatchRecord> matches, Player player) {
+        Map<String, Integer> heroPickCounts = new LinkedHashMap<>();
+        int totalPicks = 0;
+        for (MatchRecord match : matches) {
+            Hero picked = match.getHeroPickedBy(player);
+            if (picked != null) {
+                heroPickCounts.put(picked.getName(), heroPickCounts.getOrDefault(picked.getName(), 0) + 1);
+                totalPicks++;
+            }
+        }
+        printHeroPickRate(heroPickCounts, totalPicks);
+    }
+
+    private void printHeroPickRateForTeam(List<MatchRecord> matches, Team team) {
+        Map<String, Integer> heroPickCounts = new LinkedHashMap<>();
+        int totalPicks = 0;
+        for (MatchRecord match : matches) {
+            for (Map.Entry<Player, Hero> entry : match.getHeroPicks().entrySet()) {
+                Player player = entry.getKey();
+                Hero hero = entry.getValue();
+                if (hero != null && player.getTeam() != null && player.getTeam().equals(team)) {
+                    heroPickCounts.put(hero.getName(), heroPickCounts.getOrDefault(hero.getName(), 0) + 1);
+                    totalPicks++;
+                }
+            }
+        }
+        printHeroPickRate(heroPickCounts, totalPicks);
+    }
+
+    private void printHeroPickRate(Map<String, Integer> heroPickCounts, int totalPicks) {
+        System.out.println("Hero pick rate in listed matches:");
+        if (totalPicks == 0) {
+            System.out.println("- No hero picks available.");
+            return;
+        }
+        for (Map.Entry<String, Integer> entry : heroPickCounts.entrySet()) {
+            double rate = entry.getValue() * 100.0 / totalPicks;
+            System.out.printf("- %s: %d/%d (%.2f%%)%n",
+                    entry.getKey(), entry.getValue(), totalPicks, rate);
+        }
+    }
+
+    private String formatHeroPicksForTeam(MatchRecord match, Team team) {
+        List<String> heroNames = new ArrayList<>();
+        for (Map.Entry<Player, Hero> entry : match.getHeroPicks().entrySet()) {
+            Player player = entry.getKey();
+            Hero hero = entry.getValue();
+            if (hero != null && player.getTeam() != null && player.getTeam().equals(team)) {
+                heroNames.add(player.getName() + " -> " + hero.getName());
+            }
+        }
+        if (heroNames.isEmpty()) {
+            return "No picks";
+        }
+        return String.join(", ", heroNames);
     }
 
     private void showLeaderboard() {
