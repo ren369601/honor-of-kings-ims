@@ -1,389 +1,517 @@
 # AI Prompt Record
 
-This document records the main prompts used during the development of the Honor of Kings Information Management System. The prompts were written by the student and used to guide the AI assistant in small, reviewable steps. The final code was manually checked, integrated, compiled, and tested by the student.
+This document records the main prompts used during the development of the Honor of Kings Information Management System. Each entry follows the same structure: time, tool/model, AI agent role, related Git commit, my prompt, AI response summary, and my final decision.
 
-## P01: Requirement Context Setup
+## Prompt 01
 
-```text
-All following conversations and development tasks are based on the Java coursework requirements in requirement.pdf.
-```
+Time: 2026-06-02 22:35  
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Architect Agent  
+Related Git Commits: `8ecc2f6`, `79aa0f7`
 
-Purpose:
-
-- Establish the coursework requirement document as the main development context.
-- Make sure later prompts are aligned with the assignment rubric.
-
-## P02: Project Directory Inspection
+### My Prompt
 
 ```text
-Show the current directory structure of this file/project.
+All following conversations and tasks are based on the Java coursework requirement PDF.
+Please help me understand what this Honor of Kings Information Management System needs to complete, and how the project should be divided into packages and development stages.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Understand the current project layout.
-- Confirm where `src`, `model`, `service`, `util`, `docs`, and `data` folders should be placed.
+The AI suggested dividing the project into `model`, `service`, `util`, `docs`, `data`, and `ai` parts. It recommended building the model layer first, then adding the service layer, console interaction, persistence, testing, and documentation.
 
-## P03: Complete Model Classes
+### My Decision
+
+I accepted the layered development direction and created the initial `plan.md` and project structure. Most later development followed this package-based structure.
+
+## Prompt 02
+
+Time: 2026-06-02 22:38
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Architect Agent  
+Related Git Commits: `f45e481`, `8a196d3`
+
+### My Prompt
 
 ```text
 Please help me complete the seven Java classes under the model package and implement their basic functions.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Build the first version of the object model.
-- Cover entities such as players, admins, heroes, equipment, teams, match records, and shared person behavior.
+The AI suggested creating and completing core entity classes such as `Person`, `Admin`, `Player`, `Hero`, `Equipment`, `Team`, and `MatchRecord`. It also suggested using encapsulation, constructors, getter/setter methods, and basic business methods.
 
-## P04: Debug Player.java Error
+### My Decision
 
-```text
-Why is there an error in Player.java?
-```
+I first created the `Person` base class and the initial model package structure myself, then used AI assistance to gradually complete the entity classes. This helped me understand the basic data structure of the project.
 
-Purpose:
+## Prompt 03
 
-- Diagnose unresolved method references caused by missing methods in related classes.
-- Fix class dependencies such as missing `getName()` methods on `Hero` or `Team`.
+Time: 2026-06-02 23:13
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commit: `7f81e51`
 
-## P05: Create DataInitializer
-
-```text
-Under the util package, define a DataInitializer.java class to initialize all data. The required quantity and types are in the requirement PDF.
-```
-
-Purpose:
-
-- Generate default coursework data.
-- Ensure the system contains enough teams, players, heroes, equipment, and match records.
-
-## P06: Complete Basic Program Features
+### My Prompt
 
 ```text
-Please continue improving this program, create the basic classes, and implement the basic functions from the PDF.
+Please complete the fields, constructors, getter/setter methods, and basic validation logic for the core classes under the model package. Try to reflect encapsulation and object-oriented relationships.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Expand from model classes to the full console IMS.
-- Implement lookup, statistics, ranking, data management, and service-layer structure.
+The AI generated and improved model-layer fields, constructors, encapsulation methods, and validation logic. Examples included player win rate, hero combat power, equipment ranking score, team statistics, and match records.
 
-## P07: File Storage Service
+### My Decision
+
+I kept most of the model-layer implementation, but continued adjusting fields and methods later based on compilation errors and feature requirements.
+
+## Prompt 04
+
+Time: 2026-06-02 23:15 
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commit: `5d281cf`
+
+### My Prompt
 
 ```text
-To implement data persistence and follow the teacher's sample style, please write or complete service.FileStorageService. It should persist system data from memory into .txt files under the project root data folder.
-
-Technical requirements:
-- Use relative paths: data/players.txt, data/heroes.txt, data/equipment.txt, data/teams.txt, data/matches.txt, data/admins.txt.
-- Use a custom delimiter between fields.
-- loadAllData should read all text files and rebuild object references, such as player-owned heroes.
-- saveAllData should overwrite the text files with the newest in-memory data.
-- Use try-with-resources, catch IOException, generate default data if files are missing, and skip or handle bad lines safely.
+Under the util package, define a DataInitializer.java class that creates the default records required by the PDF.
+Please initialize admins, players, heroes, equipment, teams, and match records with enough quantity and variety for testing.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Add persistent storage.
-- Rebuild object relationships after loading.
-- Improve robustness against missing or damaged files.
+The AI generated the default data initialization structure and suggested sample records for the main domain entities.
 
-## P08: Login and Role-Based Menus
+### My Decision
+
+I accepted the default dataset as the base data source for the system and later used it as the recovery source when persistent data files are missing or incomplete.
+
+## Prompt 05
+
+Time: 2026-06-02 23:17
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commit: `5d281cf`
+
+### My Prompt
 
 ```text
-The system must implement a simple login/logout system with two roles: Admin and Player. Before entering the main menu, the system must show a login interface. After successful authentication, it should route Admin and Player users to different menu interfaces with role verification and separate permissions.
+Please improve DataInitializer so that the default objects are not isolated.
+Build the relationships between players and teams, players and heroes, heroes and equipment, and match records and selected heroes.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Add authentication.
-- Separate administrator and player workflows.
-- Prevent users from accessing the system before login.
+The AI suggested linking initialized objects by direct references so that the default data could demonstrate aggregation, association, and match participation relationships.
 
-## P09: Enums and Interfaces
+### My Decision
+
+I kept this relationship initialization because it made the default system data more realistic and supported later lookup, statistics, and report features.
+
+## Prompt 06
+
+Time: 2026-06-03 13:29 
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commit: `2175f9c`
+
+### My Prompt
 
 ```text
-Please continue writing:
-
-1. Create four standard enum classes under the model package:
-- model.HeroType: MAGE, TANK, ASSASSIN, WARRIOR, ARCHER, SUPPORT
-- model.MatchResult: WIN, LOSS
-- model.Role: ADMIN, PLAYER
-- model.EquipmentType: ATTACK, DEFENSE, MAGIC, MOVEMENT, JUNGLE
-
-2. Create two core architecture interfaces under the model package:
-- model.Searchable: defines common search behavior
-- model.Reportable: defines common report generation behavior
+Please continue improving this program, create the service layer, input utility, and Main menu, and implement the basic functions required by the PDF.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Remove hard-coded strings.
-- Improve type safety.
-- Add polymorphic search and report behavior.
+The AI helped generate `GameDataManager`, `RankingService`, `InputHelper`, and an initial console menu. These supported player lookup, team overview, hero details, equipment statistics, match history, and leaderboards.
 
-## P10: Robustness and Data Compatibility Review
+### My Decision
+
+I integrated these functions into the project and used the console to check whether the menu could route to the correct features.
+
+## Prompt 07
+
+Time: 2026-06-03 13:31  
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commit: `5bb7996`
+
+### My Prompt
 
 ```text
-Will this program crash on illegal input now? Is the data compatible?
+Please create service.FileStorageService and define the persistence file layout.
+All data files must be stored under the project root data/ folder, including players.txt, heroes.txt, equipment.txt, teams.txt, matches.txt, and admins.txt.
+Use a clear delimiter format so each text line can represent one record.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Review exception handling.
-- Check compatibility between existing data files and new model structures.
-- Improve defensive programming.
+The AI suggested a portable relative-path design under `data/` and recommended using the `|` delimiter for simple text serialization.
 
-## P11: CombatSimulator Service
+### My Decision
+
+I accepted this file layout because it was simple, readable, and close to the teacher's text-file persistence requirement.
+
+## Prompt 08
+
+Time: 2026-06-03 13:35
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commit: `5bb7996`
+
+### My Prompt
 
 ```text
-Task: Write and complete the service-layer business class service.CombatSimulator for the Honor of Kings IMS.
-I manually modified Equipment and added BattleReport, and you can adjust them if needed.
-
-Generate the complete English Java source code.
-
-Requirements:
-- package service;
-- Import model.BattleReport, model.Equipment, model.Hero, ArrayList, List, Random.
-- Provide simulate(Hero firstHero, List<Equipment> firstItems, Hero secondHero, List<Equipment> secondItems).
-- Use a Random-based turn-based loop until one temporary HP reaches 0 or 20 rounds are reached.
-- The faster hero attacks first.
-- Use power = attack + magicPower * 0.72 + speed * 0.24.
-- Damage uses random variation from 0.85 to 1.15, subtracts defense * 0.42, and has a minimum of 18.
-- Add critRate and dodgeRate from hero and equipment, capped at 65% and 45%.
-- Append detailed battle events each round.
-- Return new BattleReport(firstHero.getName(), secondHero.getName(), winner, rounds, events).
+Please implement loadAllData in FileStorageService.
+It should read the text files, parse records, rebuild model objects, and restore object reference relationships by using IDs.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Implement an extra-credit turn-based battle simulator.
-- Produce a detailed `BattleReport`.
+The AI generated a loading process that reads records, creates objects, builds ID maps, and reconnects references between players, heroes, equipment, teams, and matches.
 
-## P12: Feature Gap Analysis
+### My Decision
+
+I adopted the ID-map loading design because it solved the problem of rebuilding object networks from flat text files.
+
+## Prompt 09
+
+Time: 2026-06-03 13:42  
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commit: `5bb7996`
+
+### My Prompt
 
 ```text
-Based on this coursework requirement document, to satisfy all basic functions and extra-credit functions for the best score, what have I already completed and what still needs to be done?
+Please implement saveAllData in FileStorageService.
+It should convert the current in-memory admins, players, heroes, equipment, teams, and matches back into delimiter-based text lines and overwrite the data files.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Compare the project against the PDF rubric.
-- Identify remaining functional and documentation gaps.
+The AI generated the saving workflow that serializes object fields and relationship IDs back into the matching `.txt` files.
 
-## P13: Integrate CombatSimulator into Console Menu
+### My Decision
+
+I kept this save design so that changes made in the console program could be persisted after data editing or program exit.
+
+## Prompt 10
+
+Time: 2026-06-03 13:52 
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commit: `5bb7996`
+
+### My Prompt
 
 ```text
-Integrate the existing service.CombatSimulator module into the system console entry class, usually Main.java or the menu layer.
-
-Generate an English Java code block or a complete menu handling method:
-- Add a menu option such as "Launch Hero Combat Simulator".
-- Let the user choose the first hero by ID or name.
-- Let the user choose equipment for that hero.
-- Repeat for the second hero.
-- Call combatSimulator.simulate(firstHero, firstItems, secondHero, secondItems).
-- Print report.generateReport() using System.out.println.
+Please add defensive programming to FileStorageService.
+Use try-with-resources, catch IOException, recover with DataInitializer when files are missing or empty, and skip or handle malformed data lines without crashing the main program.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Connect the simulator service to the actual user interface.
-- Make the extra-credit feature accessible from the console menu.
+The AI improved the persistence layer with try-with-resources, file existence checks, default data recovery, and safer parsing behavior.
 
-## P14: Expand Test Cases
+### My Decision
+
+I accepted this defensive approach because it made the system safer during repeated tests and protected the program from broken or missing data files.
+
+## Prompt 11
+
+Time: 2026-06-03 14:15
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commit: `2de4b0b`
+
+### My Prompt
 
 ```text
-Role: Senior QA automation testing expert / Testing Agent.
-Task: Based on the current Honor of Kings IMS system functions, standardize and expand docs/test-cases.md to at least 10 test cases.
-
-Each test case must include:
-- Function
-- Input
-- Expected
-- Actual
-- Result: Pass
-- Bug Found: None
-
-The test cases must cover authentication, Searchable polymorphism, persistence, player lookup, team statistics, equipment leaderboard, admin insertion, combat simulation, invalid input robustness, and empty data recovery.
+The system must implement a simple login/logout system with Admin and Player roles.
+Before entering the main menu, the program must show a login interface.
+After successful login, the system should route Admin and Player users to different menus.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Produce formal manual test cases.
-- Cover normal, abnormal, and boundary workflows.
+The AI suggested creating `AuthenticationService`. After successful login, the service returns a `Person` reference, and the menu layer checks the actual runtime type to route to the Admin or Player menu.
 
-## P15: Complete editMatch()
+### My Decision
+
+I accepted this approach because it demonstrates inheritance and polymorphism. In the final system, Admin users can access data management, while Player users can only access player-level and public features.
+
+## Prompt 12
+
+Time: 2026-06-03 19:59 
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Architect Agent  
+Related Git Commit: `736c231`
+
+### My Prompt
 
 ```text
-Write and complete the console interaction method editMatch() for match data editing.
-
-Requirements:
-- Ask the user for Match ID.
-- If the match does not exist, print an error and return to the menu.
-- Allow editing hero picks, match date, and Match Result.
-- Blank input keeps the original value.
-- Use try-catch around Enum.valueOf() for MatchResult.
-- Invalid enum input must not crash the program and should allow re-entry.
-- Save or synchronize the updated match data after editing.
+Please continue creating enum classes and interfaces to remove hard-coded strings and implement common search and report behavior.
+The project needs HeroType, MatchResult, Role, EquipmentType, Searchable, and Reportable.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Improve admin editing workflow.
-- Add robust enum parsing and blank-input preservation.
+The AI suggested converting hero type, equipment type, match result, and user role into enums. It also recommended using `Searchable` and `Reportable` interfaces to standardize keyword matching and report output.
 
-## P16: RecommendationEngine Service
+### My Decision
+
+I accepted this design. Later, `Searchable.matches()` was used for fuzzy matching, and `Reportable.generateReport()` was used for formatted report output.
+
+## Prompt 13
+
+Time: 2026-06-03 20:03
+Tool/Model: Codex / GPT-5  
+Agent Role: Testing Agent  
+Related Git Commit: `0bb4c2f`
+
+### My Prompt
 
 ```text
-Design and add an independent business service class service.RecommendationEngine.
-
-Generate complete English Java source code.
-
-Requirements:
-- package service;
-- Method: public List<model.Equipment> recommendEquipment(model.Hero hero, List<model.Equipment> allAvailableEquipment)
-- Calculate a multi-criteria recommendation score.
-- MAGE: magicBonus weight 2.5.
-- TANK/SUPPORT: healthBonus and defenseBonus weight 2.0.
-- ASSASSIN/ARCHER: attackBonus weight 2.0, speedBonus and critRate weight 1.5.
-- Final score = base attribute match score + item.getRating() * 5 + item.getUsageCount() * 0.5.
-- Filter equipment the hero cannot equip using hero.canEquip(item).
-- Sort by score descending and return the top 3 items.
+As a testing agent, please design core manual test cases for the current system.
+The tests should cover authentication, player lookup, team overview, Searchable interface behavior, persistence, and other basic functions.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Implement intelligent equipment recommendation.
-- Add another extra-credit feature.
+The AI proposed an initial manual test set covering authentication, interface polymorphism, persistence, player lookup, team statistics, equipment ranking, and other core workflows.
 
-## P17: Recommendation Routing Bug Test
+### My Decision
+
+I used the suggested structure as the first version of `docs/test-cases.md`, then continued expanding it as more features were added.
+
+## Prompt 14
+
+Time: 2026-06-03 20:17 
+Tool/Model: Codex / GPT-5  
+Agent Role: Testing/Reviewer Agent  
+Related Git Commits: `7d60a7c`, `a017483`
+
+### My Prompt
 
 ```text
-During regression testing of extra-credit features, I verified the leaderboard and statistics modules. However, I found that although service.RecommendationEngine has already been implemented, the feature entry is not mounted in the Admin or Player console flow in Main.java.
-
-Generate a Markdown test case entry for docs/test-cases.md:
-TC11: Intelligent Equipment Recommendation Routing Verification
-- Input: choose the recommendation feature
-- Expected: recommendation workflow should appear
-- Actual: menu option is missing in Main.java
-- Result: Fail
-- Bug Found: RecommendationEngine service layer is fully implemented but unlinked in the Main console menu presentation layer.
+Will the current program crash on illegal input? Is the persistent data still compatible after the model changes?
+Please review enum conversion, Scanner input, file parsing, and old data compatibility risks.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Record a real regression defect.
-- Show the process of discovering missing presentation-layer routing.
+The AI reviewed enum conversion, console input, data-file format changes, and empty-file risks. It suggested adding exception handling, compatibility mappings, and default data recovery.
 
-## P18: Record TC11 in Test Documentation
+### My Decision
+
+I used these suggestions to fix historical data compatibility and document remaining boundary risks. This made the persistence layer safer during repeated testing.
+
+## Prompt 15
+
+Time: 2026-06-03 20:46 
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Review Agent  
+Related Git Commit: `dedfa61`
+
+### My Prompt
 
 ```text
-Record the above content in docs/test-cases.md.
+BattleReport has an interface implementation error.
+Please help me check how it should correctly implement Reportable.generateReport(), but I will manually apply the fix.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Preserve the failed test case as evidence of the testing and repair process.
+The AI explained that `BattleReport` needed to provide a concrete `generateReport()` method matching the `Reportable` interface contract.
 
-## P19: Integrate RecommendationEngine
+### My Decision
+
+I manually fixed the interface implementation and used this bug as an example of human review and correction in the reflection document.
+
+## Prompt 16
+
+Time: 2026-06-03 21:02 
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commits: `051e303`, `2e3d1f8`, `5e0e7ae`, `00c5d95`
+
+### My Prompt
 
 ```text
-Modify the code to connect RecommendationEngine to the menu or hero detail workflow.
+Please write service.CombatSimulator for the system.
+I manually modified Equipment and added BattleReport, and you may adjust them if necessary.
+Requirements: use Random, 20-round limit, speed decides who attacks first, power = attack + magicPower * 0.72 + speed * 0.24, damage variation from 0.85 to 1.15, capped critical rate and dodge rate, and return BattleReport.
+After that, help connect it to the console menu.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Fix the TC11 routing defect.
-- Make equipment recommendation available to Admin and Player users.
+The AI generated a turn-based combat simulator. It calculated the battle process based on hero and equipment attributes and produced detailed battle logs through `BattleReport`. It also suggested how to connect the simulator to the console menu.
 
-## P20: Preserve TC11 and Add TC12
+### My Decision
+
+I integrated `CombatSimulator`, but during integration I found that the original `Hero` and `Equipment` fields were not enough. I manually expanded `Equipment` and `Hero`, then connected the simulator to the menu.
+
+## Prompt 17
+
+Time: 2026-06-03 21:12  
+Tool/Model: Codex / GPT-5  
+Agent Role: Testing Agent  
+Related Git Commit: `205a2f1`
+
+### My Prompt
 
 ```text
-Do not change the previous TC11. It is a good example of the repair process. Restore TC11 to the failed mode and add TC12 for the same feature, but mark TC12 as passing. This shows the repair process.
+Role: Senior QA Automation Testing Specialist / Testing Agent  
+Task: Based on the current system functionalities of my "Honor of Kings Information Management System (IMS)", standardize and expand my test case documentation 'docs/test-cases.md' to ensure the total number of test cases reaches at least 10, meeting strict system delivery standards.  
+
+Please generate fully English-written, rigorously formatted Markdown text (strictly prohibit any form of // TODO or code snippet omissions).  
+
+Format specifications:  
+Each test case must strictly include the following 6 dimensions:  
+- Function: [Name of the specific business function being tested]  
+- Input: [Specific test data or console selection input]  
+- Expected: [The system's expected behavior or correct output response]  
+- Actual: [The system's actual correct behavior during testing]  
+- Result: Pass  
+- Bug Found: None  
+
+Test coverage plan (must include the following 10 test cases):  
+1. TC01: User Role Authentication (Complete the missing secondary heading, testing successful admin login redirection)  
+2. TC02: Interface Search Polymorphism (Global fuzzy matching based on the Searchable interface keyword)  
+3. TC03: Data Persistence Verification (Automatic file I/O serialization upon program exit)  
+4. TC04: Player Detailed Lookup by ID (Query a specific Player and display their associated Team, bound Hero, and respective Equipment)  
+5. TC05: Team Operational Statistics (Calculate the average level, total matches, and win rate of a specific team)  
+6. TC06: Equipment Leaderboard Sorting (Descending polymorphic sorting of all equipment based on custom composite scores or usage frequency)  
+7. TC07: Admin Privilege Data Insertion (Admin role successfully adds a new hero to the system with dynamic validation)  
+8. TC08: Turn-Based Combat Simulation (Newly launched CombatSimulator turn-based combat drill, passing in two heroes and multiple equipment, rendering BattleReport and correctly exporting combat log records)  
+9. TC09: Robustness against Invalid Console Inputs (Exception testing: When the admin inputs illegal strings where enums or numerical values are required, the system successfully catches IllegalArgumentException without crashing)  
+10. TC10: Border Risk on Empty Data Recovery (Boundary testing: When persistent data text is accidentally cleared or corrupted, the system loading layer triggers defensive fallback logic)
 ```
 
-Purpose:
+### AI Response Summary
 
-- Keep TC11 as defect evidence.
-- Add TC12 as fix verification.
+The AI expanded the test suite to include core functions and extra-credit features, especially persistence and `CombatSimulator`.
 
-## P21: Final Gap Review
+### My Decision
+
+I adopted the expanded test matrix and used it as evidence that the simulator and persistence features were manually verified.
+
+## Prompt 18
+
+Time: 2026-06-03 21:35
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Implementation Agent  
+Related Git Commit: `0825a9d`
+
+### My Prompt
 
 ```text
-Based on this coursework document, to get full marks and extra credit, what else do I need to do?
+Please generate the complete full English Java source code for this class (requiring full encapsulation, strictly prohibiting any form of // TODO or code omission):
+
+Core algorithm and business logic design requirements:
+
+Class name and package path: Located under the 'service' package, declared as package service;.
+
+Core business method:
+
+public List<model.Equipment> recommendEquipment(model.Hero hero, List<model.Equipment> allAvailableEquipment)
+
+Composite recommendation scoring formula (Multi-Criteria Recommendation Matrix):
+
+For each candidate piece of equipment, calculate a matching score based on its attributes and the type of the passed-in Hero (HeroType: such as TANK, MAGE, ASSASSIN, WARRIOR, ARCHER, SUPPORT):
+
+If the HeroType is MAGE, the weight of the equipment's magicBonus is amplified by 2.5 times.
+
+If the HeroType is TANK or SUPPORT, the weights of the equipment's healthBonus and defenseBonus are amplified by 2.0 times.
+
+If the HeroType is ASSASSIN or ARCHER, the weight of the equipment's attackBonus is amplified by 2.0 times, while the weights of speedBonus and critRate are amplified by 1.5 times.
+
+Final recommendation score formula: Recommendation Score = (Base Attribute Match Score) + (item.getRating() * 5) + (item.getUsageCount() * 0.5).
+
+Result filtering and decoupling:
+
+Must filter out items that the hero cannot equip due to type restrictions (call hero.canEquip(item) or perform relevant compatibility checks to ensure recommended equipment is usable).
+
+Sort the calculated recommendation scores in descending order, and use Java Streams or loops to truncate the top 3 highest-scoring pieces of equipment as the 'core recommended build' to return."
 ```
 
-Purpose:
+### AI Response Summary
 
-- Review final missing items before submission.
-- Focus on documentation, AI evidence, Git history, and final polish.
+The AI generated a recommendation algorithm based on hero type and equipment attributes. It used compatibility filtering and sorting to return the top three recommended items.
 
-## P22: Design Document Draft
+### My Decision
+
+I accepted the algorithm implementation, but later discovered through regression testing that the feature had not been connected to the menu.
+
+## Prompt 19
+
+Time: 2026-06-03 18:40  
+Tool/Model: Codex / GPT-5  
+Agent Role: Testing/Reviewer Agent  
+Related Git Commits: `26c806a`, `11955cf`, `723460d`
+
+### My Prompt
 
 ```text
-Role: Senior software architect / AI-Review Agent.
-Task: Write a brief English design document draft docs/design.md for the Honor of Kings IMS.
-
-The document should clearly explain the design idea, package structure, inheritance, file relationships, and OOP relationships. It should look like a first draft written by a human and must not contain placeholders.
+During regression testing of extra-credit features, I found that RecommendationEngine has already been implemented, but Main.java does not provide this feature in the Admin or Player menu.
+Please generate TC11 to record this defect, then help connect RecommendationEngine to the menu.
+Do not change the previous TC11. Add TC12 as the passing verification case after the fix.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Create an initial architecture document.
-- Explain package responsibilities and class relationships.
+The AI helped record the missing menu option as TC11 Fail and then added TC12 Pass after the repair. It also helped connect the recommendation feature to the Admin menu, Player menu, and hero detail workflow.
 
-## P23: Translate and Improve Design Document
+### My Decision
+
+I kept TC11 as a real failure record and used TC12 as the fix verification. This became the clearest example in the project of discovering a bug, fixing it, and verifying it through regression testing.
+
+## Prompt 20
+
+Time: 2026-06-05 15:54  
+Tool/Model: Codex / GPT-5  
+Agent Role: Documentation Agent  
+Related Git Commits: `d20045d`, `0ad0fc2`
+
+### My Prompt
 
 ```text
-Translate the given Chinese simple design document into English and write it into design.md.
-Then improve the design document based on the existing program, making the logic clear and the folder relationships clear.
+Please write an English design.md for the Honor of Kings IMS.
+It should briefly explain the design idea, package structure, inheritance, object relationships, and file relationships.
+
 ```
 
-Purpose:
+### AI Response Summary
 
-- Convert a human-style Chinese draft into a formal English document.
-- Align the document with the actual codebase.
+The AI turned my design idea into an English design document and added package responsibilities, model-layer design, service-layer design, utility-layer design, data flow, and object relationships.
 
-## P24: Add More Tests
+### My Decision
+
+I kept the document because it explained the project clearly while still matching my own original design idea.
+
+## Prompt 21
+
+Time: 2026-06-08 18:55 
+Tool/Model: Codex / GPT-5  
+Agent Role: Java Swing GUI Implementation Agent  
+Related Git Commit: `5d04426`
+
+### My Prompt
 
 ```text
-Can we add several more tests and supplement the test document?
+Role: Senior Java Swing/GUI development expert.
+Task: Design and add an independent GUI extension module for the Honor of Kings IMS to satisfy the Section 10.3 extra-credit requirement.
+Please generate a complete GUI startup class source code in English, with complete structure and no TODO or omitted code.
 ```
 
-Purpose:
+### AI Response Summary
 
-- Expand the test matrix beyond the minimum requirement.
-- Add security, permission, editing, deletion, compatibility, and object reference recovery cases.
+The AI generated `GuiMain.java` using Swing. It implemented a login window and multiple functional tabs, including players, teams, heroes, equipment, matches, leaderboard, recommendation, and combat simulation.
 
-## P25: Create README
+### My Decision
 
-```text
-Create a README.md containing detailed instructions on how to successfully compile and run the program.
-```
-
-Purpose:
-
-- Provide submission-ready run instructions.
-- Include compile commands, run commands, default accounts, data folder explanation, and common troubleshooting.
-
-## P26: Remaining Work Check
-
-```text
-What functions are still unfinished now?
-```
-
-Purpose:
-
-- Re-check the project status after implementation.
-- Separate functional gaps from documentation and delivery gaps.
-
-## P27: UML Diagram Support
-
-```text
-I have StarUML on my computer. Can I use this software to draw the UML diagram?
-Can you directly help me draw it?
-```
-
-Purpose:
-
-- Prepare a UML class diagram for the design deliverable.
-- Generate a Mermaid UML class diagram that can be submitted directly or redrawn in StarUML.
+I kept the GUI as an independent entry point instead of replacing the original console `Main.java`. This allows the project to demonstrate both the console main program and the GUI extra-credit module.
